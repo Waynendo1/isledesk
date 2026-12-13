@@ -12,6 +12,8 @@ Version 0.1.1, 13 December 2026.
 
 Most new unit tests are single sentences checked against the keyword and fact rules.
 
+**One unexplained browser failure.** A single run from an unpacked snapshot passed 29 of 30 browser tests. Its output was not kept, so the failing test is unknown. Twelve more full runs from fresh copies and 500 repeated single tests all passed. One test added in 0.1.1 had a timing weakness, which is now fixed, but nothing shows that it was the cause. Automatic retries are off, so a repeat would be visible.
+
 ## Tests that failed on purpose or by blind design
 
 Passing tests written next to the rules says little about new wording. These lists were written without looking at the rules:

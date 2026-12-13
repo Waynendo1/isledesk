@@ -195,6 +195,9 @@ test('switching language does not pull the page back to an earlier answer', asyn
   await open(page, 'en');
   await page.locator('.examples button').first().click();
   await expect(page.locator('.ask-result h3')).toBeVisible();
+  // The answer scrolls itself into view just after it appears. Let that finish,
+  // or it could undo the jump to the top and fail this test for no good reason.
+  await page.waitForTimeout(250);
   await page.evaluate(() => window.scrollTo(0, 0));
   await switchTo(page, 'zh');
   await expect(page.locator('.ask-result h3')).toHaveText(messages.zh.intents.transportation.label);
