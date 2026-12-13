@@ -32,7 +32,7 @@ IsleDesk 是面向海南康养旅行的多语言行程规划工具。旅客用�
 
 ## 本地运行
 
-需要 Node.js 22.12 或更高版本，不需要 API Key。
+需要 Node.js 22.18 或更高版本，不需要 API Key。
 
 ```sh
 git clone https://github.com/Waynendo1/isledesk.git

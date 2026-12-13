@@ -6,7 +6,8 @@ Version 0.1.0, 13 December 2026.
 
 | Suite | Result |
 | --- | --- |
-| Unit tests (`npm test`) | 75 of 75 passed |
+| Unit tests (`npm test`) | 78 of 78 passed |
+| Evaluation script: prompts hold no answers, incomplete runs are refused, scoring works | Passed, included above |
 | Type check and build (`npm run build`) | Passed |
 | Browser tests (`npm run test:browser`) | 24 of 24 passed |
 

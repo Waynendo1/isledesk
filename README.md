@@ -37,7 +37,7 @@ The repository already contains the test for that job: [30 multilingual cases](e
 
 ## Run it
 
-You need Node.js 22.12 or newer. No API key or account is required.
+You need Node.js 22.18 or newer. No API key or account is required.
 
 ```sh
 git clone https://github.com/Waynendo1/isledesk.git

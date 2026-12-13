@@ -1,6 +1,6 @@
 # Development
 
-Node.js 22.12 or newer. No environment variables are needed.
+Node.js 22.18 or newer. No environment variables are needed.
 
 ```sh
 npm ci

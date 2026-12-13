@@ -26,9 +26,11 @@ Each check is a pattern that must appear or must not appear. A case passes when 
 
 `npm run eval:selfcheck` confirms that all 30 reference texts pass and all 30 drifted texts fail. This tests the checker, not a model.
 
-## Running a model later
+## Running a model
 
-1. Give the model only the source message, its language and the target language. Keep expected facts out of the prompt.
+`node scripts/evaluate.mjs prompts run.json` writes 30 prompts to a file. Paste in each model output, then run `node scripts/evaluate.mjs score run.json`. The script makes no API calls.
+
+1. Give the model only the source message, its language and the target language. The script keeps expected facts out of the prompt.
 2. Record the exact model name, date, settings, prompt and raw output.
 3. Run each case several times, because output varies.
 4. Read every failure by hand. Mark it as a model error or a checker error, and publish both counts.
