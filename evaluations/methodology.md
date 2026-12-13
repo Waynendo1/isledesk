@@ -24,7 +24,7 @@ Each case has a source message, expected facts, failure conditions, a `reference
 
 Each fact gets one of three answers:
 
-- **Kept:** an accepted wording was found, and nothing contradicts it.
+- **Kept:** an accepted wording was found, and no predefined contradiction. This does not mean the translation is correct.
 - **Changed:** a contradicting wording was found, even if an accepted one is there too.
 - **Unclear:** neither was found. A person has to read it.
 
@@ -43,15 +43,28 @@ After the patterns were written, 40 new translations were composed without looki
 
 Four of the six mistakes were then fixed. The texts and numbers are in [checker-blind-run.json](checker-blind-run.json). A count of "kept" answers is therefore not a model accuracy, and the script never prints one.
 
+### What the checker cannot see
+
+A translation can keep every fact and still add something. "Your visit on December 18 at 9 am is not yet confirmed. A deposit is required." is marked kept, although the source never mentions a deposit.
+
+A second reviewer wrote 20 pairs after reading how the checker works, with most wrong texts adding a condition:
+
+| Text | Kept | Unclear | Changed |
+| --- | --- | --- | --- |
+| 20 equivalent | 18 | 2 | 0 |
+| 20 with additions or contradictions | 15 wrongly | 2 | 3 |
+
+This set targets a known weakness, so it cannot be compared with the first one. The patterns were not adjusted to it. Additions are left to the human reader, who answers for them separately.
+
 ## Running a model
 
-`node scripts/evaluate.mjs prompts run.json` writes 30 prompts to a file. Paste in each model output, then run `node scripts/evaluate.mjs score run.json`. It sorts all 30 outputs for reading. Set `human_review` to `correct` or `error` for every one, then run it again. The script makes no API calls and gives no result until all 30 have been read.
+`node scripts/evaluate.mjs prompts run.json` writes 30 prompts to a file. Paste in each model output, then run `node scripts/evaluate.mjs score run.json`. It sorts all 30 outputs for reading. For every one, set `human_review` to `correct` or `error`, and `unsupported_additions` to `yes` or `no`. Then run it again. The script makes no API calls and gives no result until all 30 have been read.
 
 1. Give the model only the source message, its language and the target language. The script keeps expected facts out of the prompt.
 2. Record the exact model name, date, settings, prompt and raw output.
 3. Run each case several times, because output varies.
 4. Read every output by hand, including those with no flag.
-5. Publish the human result together with the number of checker mistakes.
+5. Publish the human result, the number of outputs with unsupported additions and the number of checker mistakes.
 
 ## Limits
 

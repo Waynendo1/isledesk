@@ -1,6 +1,6 @@
 {
   "name": "isledesk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "A multilingual planner for wellness trips to Hainan. Rule-based prototype with sample data.",
   "license": "MIT",
@@ -10,10 +10,13 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:internal": "vite --mode internal",
     "build": "tsc --noEmit && vite build",
+    "build:internal": "tsc --noEmit && vite build --mode internal --outDir dist-internal",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "test:internal": "npm run build:internal && playwright test -c playwright.internal.config.ts",
     "eval:selfcheck": "vitest run tests/evaluation.test.ts",
     "eval:prompts": "node scripts/evaluate.mjs prompts",
     "eval:score": "node scripts/evaluate.mjs score",

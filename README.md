@@ -20,14 +20,14 @@ One wellness trip can involve a hotel, a driver, an interpreter and several venu
 - **Trip planner.** Plans for 2, 3, 5 or 7 days by destination, interests and pace, with transfer and interpreter needs marked.
 - **Coordinator brief.** The same facts in any of the three languages, to copy or download and share yourself. IsleDesk sends nothing, and the brief says so.
 - **Service directory.** Twelve sample listings in six categories. Unknown prices and availability are shown as not confirmed.
-- **Contact suggestions.** Keyword rules suggest who could answer a question, such as a doctor for medical wording. They can miss or misread a question, so emergency numbers are always on screen. No question is passed on to anyone.
-- **Fact check.** Looks for changed dates, times, amounts and booking states in a translation. It marks each fact as kept, changed or needing a person to read it.
+- **Contact examples.** Seven fixed questions show who could help, such as a driver, an interpreter or a doctor. The section lists local emergency numbers. It does not recognise real requests, and no question is passed on to anyone.
+- **Fact check.** Looks for changed dates, times, amounts and booking states in a translation. It compares predefined wording only, so a person still has to read every translation.
 
 | Planner | Fact check |
 | --- | --- |
 | ![Three-day plan with items to confirm and a brief in Chinese](docs/screenshots/planner-en.png) | ![Fact check showing that a translation wrongly claims a confirmed visit](docs/screenshots/fact-check-en.png) |
 
-Russian and mobile views are in [docs/screenshots](docs/screenshots).
+Chinese, Russian and mobile views are in [docs/screenshots](docs/screenshots).
 
 ## Why a model like Grok
 
@@ -50,7 +50,8 @@ npm run dev
 | --- | --- |
 | `npm test` | Unit tests, including the evaluation self-check |
 | `npm run build` | Type check and production build |
-| `npm run test:browser` | Browser tests against the build. Uses Microsoft Edge; set `BROWSER_CHANNEL=chromium` to use Playwright's browser |
+| `npm run test:browser` | Browser tests against the public build. Uses Microsoft Edge; set `BROWSER_CHANNEL=chromium` to use Playwright's browser |
+| `npm run test:internal` | Builds and tests an internal version with a text box for trying the keyword rules. It is never deployed |
 
 ## How it fits together
 
@@ -68,14 +69,14 @@ Plans are stored as IDs and worded only when shown, so a language switch cannot 
 
 ## Limits
 
-- Contact suggestions match keywords. In a blind test, none of [30 emergency messages](evaluations/emergency-misses.json) was recognised as urgent. Never rely on this page in an emergency.
-- The fact check finds only errors described in advance and does not judge fluency. In a blind test it let 4 of 20 wrong translations through.
+- The contact section only demonstrates fixed examples. The keyword rules behind it recognised none of [30 emergency messages](evaluations/emergency-misses.json) in a blind test, so the public page accepts no typed questions. Never rely on this page in an emergency.
+- The fact check cannot see a fee or promise that a translation adds. In one review, 15 of 20 texts with mostly invented conditions raised no flag.
 - Bookings, payments, accounts and live staff do not exist in this version.
 - The Russian text has not been reviewed by a second native or professional reader.
 
 ## Responsible design
 
-IsleDesk gives no diagnosis or treatment advice. Choices and questions stay in the browser, and only the language setting is saved. Details are in [docs/privacy.md](docs/privacy.md). The project is not affiliated with any hotel, clinic or tour operator.
+IsleDesk gives no diagnosis or treatment advice. Choices stay in the browser, and only the language setting is saved. Details are in [docs/privacy.md](docs/privacy.md). The project is not affiliated with any hotel, clinic or tour operator.
 
 ## Author
 

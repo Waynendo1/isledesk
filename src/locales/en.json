@@ -175,7 +175,7 @@
     "drifted": "Changes a fact",
     "original": "Original",
     "translation": "Translation",
-    "note": "Both translations were written by hand, and the check only finds problems described in advance. No model has been tested yet, so there are no accuracy figures.",
+    "note": "Both translations were written by hand. The check compares predefined wording only. It can miss a charge or promise that a translation adds. No model has been tested yet, so there are no accuracy figures.",
     "facts": {
       "date": "Date",
       "time": "Time",
@@ -188,20 +188,20 @@
       "health_topic": "High blood pressure mentioned"
     },
     "statuses": {
-      "kept": "kept",
+      "kept": "expected wording found",
       "changed": "changed",
-      "unclear": "not found, a person should read it"
+      "unclear": "expected wording not found"
     },
     "verdicts": {
-      "kept": "All facts kept",
+      "kept": "No predefined differences detected. Review manually.",
       "changed": "A fact changed",
-      "unclear": "A person should read this"
+      "unclear": "Not enough found to compare. Review manually."
     }
   },
   "ask": {
     "title": "Who could help with my question?",
-    "lead": "Choose an example to see a suggested contact. Suggestions come from keywords and can be wrong. Nothing is sent, and nobody is contacted.",
-    "emergency": "Emergency in mainland China? Call 120 for an ambulance, 110 for the police or 119 for a fire. This page can miss emergencies and cannot call for help.",
+    "lead": "Choose an example to see who could help. The examples only show types of contact. Nothing is sent, and nobody is contacted.",
+    "emergency": "Emergency in mainland China? Call 120 for an ambulance, 110 for the police or 119 for a fire. This page does not recognise real emergencies and cannot call for help.",
     "examplesLabel": "Example questions",
     "examples": [
       "Can someone meet me at the airport?",
@@ -212,18 +212,12 @@
       "I want to talk to a real person.",
       "Someone at the hotel is not breathing."
     ],
-    "own": "Try your own question (keyword demo)",
-    "label": "Your question",
-    "placeholder": "For example: how do I get to Bo'ao by train?",
-    "privacy": "Please leave out health details, ID numbers and passport data. The text stays in this tab and is not saved, sent or added to the brief.",
-    "submit": "Suggest a contact",
-    "empty": "Type a question first.",
     "goesTo": "Suggested contact",
     "because": "Matched words: {words}",
     "noMatch": "No topic was recognised, so there is no suggestion. Please ask a person.",
-    "caution": "If anyone may be in danger, call 120 first. This is only a keyword match.",
+    "caution": "If anyone may be in danger, call 120 first. This is only an example.",
     "urgentTitle": "Call 120 now",
-    "urgentNext": "This may be an emergency. In mainland China, call 120 for an ambulance and ask someone nearby to help. IsleDesk has not contacted anyone."
+    "urgentNext": "In mainland China, call 120 for an ambulance and ask someone nearby to help. No request has been sent, and IsleDesk does not call for help."
   },
   "intents": {
     "general": {

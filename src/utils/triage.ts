@@ -3,8 +3,9 @@ import type { Intent, IntentCategory } from '../types';
 /**
  * Keyword suggestions for Chinese, English and Russian.
  *
- * Keywords will always miss some wording, emergencies included. The page
- * therefore shows emergency numbers next to the question box at all times.
+ * Keywords miss most unusual wording, emergencies included. The public page
+ * therefore uses these rules on fixed examples only, and free text exists only
+ * in the internal build. Do not extend the rules to make free text look safe.
  * Nothing here may be used to decide that a message is NOT urgent.
  *
  * Emergency and medical wording wins over every other topic, however many

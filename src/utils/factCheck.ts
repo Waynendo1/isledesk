@@ -8,8 +8,8 @@ import type { FactCheck, FactResult, TranslationReview } from '../types';
  * - unclear: neither was found, so a person has to read it
  *
  * "unclear" matters: patterns cannot list every correct wording, so a missing
- * match is not proof of an error. A "kept" is not proof of a good translation
- * either. The checker does not judge fluency or style.
+ * match is not proof of an error. A "kept" is no proof of a good translation
+ * either: the checker cannot see a fee or promise that a translation adds.
  */
 export function checkFacts(candidate: string, checks: FactCheck[]): TranslationReview {
   const text = normalize(candidate);
@@ -26,7 +26,7 @@ export function checkFacts(candidate: string, checks: FactCheck[]): TranslationR
     : results.some((r) => r.status === 'unclear')
       ? 'unclear'
       : 'kept';
-  return { passed: verdict === 'kept', verdict, results };
+  return { verdict, results };
 }
 
 const normalize = (text: string) =>

@@ -3,8 +3,7 @@ import type { Itinerary, Lang, TripRequest } from '../types';
 
 /**
  * Plain-text brief for a human coordinator, in any supported language.
- * It is built only from the form choices. Free text typed into the question
- * box is never included, because people may write health details there.
+ * It is built only from the form choices and never contains free text.
  */
 export function buildHandoff(request: TripRequest, itinerary: Itinerary, lang: Lang): string {
   const t = messages[lang];

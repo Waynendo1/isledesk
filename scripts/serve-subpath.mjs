@@ -1,11 +1,11 @@
-// Serves dist/ under /isledesk/ only, the way GitHub Pages does. A wrong
+// Serves dist/ (or the folder in DIST) under /isledesk/ only, the way GitHub Pages does. A wrong
 // absolute asset path therefore fails here instead of after deployment.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 
 const PREFIX = '/isledesk/';
-const root = resolve('dist');
+const root = resolve(process.env.DIST ?? 'dist');
 const port = Number(process.env.PORT ?? 4180);
 const types = {
   '.html': 'text/html; charset=utf-8',

@@ -1,18 +1,21 @@
 # Test report
 
-Version 0.1.1, 13 December 2026.
+Version 0.1.2, 13 December 2026.
 
 **Environment:** Windows 11 Pro, Node.js 24.15.0, Microsoft Edge 159 (headless, driven by Playwright 1.66). The production build was served locally under `/isledesk/`, the same path GitHub Pages uses.
 
-| Suite | 0.1.0 | 0.1.1 |
-| --- | --- | --- |
-| Unit tests (`npm test`) | 78 of 78 passed | 381 of 381 passed |
-| Type check and build (`npm run build`) | Passed | Passed |
-| Browser tests (`npm run test:browser`) | 24 of 24 passed | 30 of 30 passed |
+| Suite | 0.1.0 | 0.1.1 | 0.1.2 |
+| --- | --- | --- | --- |
+| Unit tests (`npm test`) | 78 of 78 passed | 381 of 381 passed | 385 of 385 passed |
+| Type check and build (`npm run build`) | Passed | Passed | Passed |
+| Browser tests, public build (`npm run test:browser`) | 24 of 24 passed | 30 of 30 passed | 26 of 26 passed |
+| Browser tests, internal build (`npm run test:internal`) | - | - | 5 of 5 passed |
+
+The public suite is smaller because the typed-question tests moved to the internal build.
 
 Most new unit tests are single sentences checked against the keyword and fact rules.
 
-**One unexplained browser failure.** A single run from an unpacked snapshot passed 29 of 30 browser tests. Its output was not kept, so the failing test is unknown. Twelve more full runs from fresh copies and 500 repeated single tests all passed. One test added in 0.1.1 had a timing weakness, which is now fixed, but nothing shows that it was the cause. Automatic retries are off, so a repeat would be visible.
+**One unexplained browser failure in 0.1.1.** A single run from an unpacked snapshot passed 29 of 30 browser tests. Its output was not kept, so the failing test is unknown. Twelve more full runs from fresh copies and 500 repeated single tests all passed. One test added in 0.1.1 had a timing weakness, which is now fixed, but nothing shows that it was the cause. Automatic retries are off, so a repeat would be visible.
 
 ## Tests that failed on purpose or by blind design
 
@@ -21,9 +24,10 @@ Passing tests written next to the rules says little about new wording. These lis
 | What | First-run result | Consequence |
 | --- | --- | --- |
 | Emergency messages, list 1 | 3 of 30 marked urgent | Rules extended by concept; list now used as regression tests |
-| Emergency messages, [list 2](evaluations/emergency-misses.json) | **0 of 30 marked urgent** | Rules left alone. Keywords cannot be relied on, so the page always shows emergency numbers |
+| Emergency messages, [list 2](evaluations/emergency-misses.json) | **0 of 30 marked urgent** | Rules left alone. Keywords cannot be relied on, so since 0.1.2 the public page accepts no typed questions |
 | Correct translations, [20 texts](evaluations/checker-blind-run.json) | 8 kept, 10 unclear, 2 wrongly changed | Two gaps fixed |
 | Wrong translations, 20 texts | 6 changed, 10 unclear, 4 wrongly kept | Two gaps fixed; two remain |
+| Second review: 20 texts, mostly with added conditions | 3 changed, 2 unclear, **15 wrongly kept** | Not tuned. The page now says that no predefined difference was found and that a person must review |
 
 ## Cases
 
@@ -38,7 +42,7 @@ Passing tests written next to the rules says little about new wording. These lis
 | T007 | 5-day plan | 5 days, arrival to departure | Pass | `e2e`, unit |
 | T008 | 7-day plan | 7 days, arrival to departure | Pass | `e2e`, unit |
 | T009 | Plan length matches input | True for all 2,048 input combinations | Pass | unit |
-| T010 | Medical questions suggest a doctor | True for the tested wording in three languages. Other wording can be missed | Pass, with limits | `e2e`, unit |
+| T010 | Medical questions suggest a doctor | The fixed medical example does so in three languages. Real questions are not accepted | Pass | `e2e`, unit |
 | T011 | Unconfirmed prices not shown as prices | All 12 listings show "Not confirmed"; no amounts in planner or directory | Pass | `e2e`, unit |
 | T012 | No false booking success | Notice present in page and brief in all languages | Pass | `e2e`, unit |
 | T013 | Copy brief | Clipboard equals the visible brief; download matches too | Pass | `e2e` |
@@ -48,21 +52,29 @@ Passing tests written next to the rules says little about new wording. These lis
 | T017 | No console errors | None in three languages | Pass | `e2e` |
 | T018 | Assets load under a subpath | All requests succeeded under `/isledesk/` | Pass | `e2e`, local server |
 | T019 | No secrets in the repository | No matches in the search below | Pass | Pattern search of all tracked text files |
-| T020 | No health data collected | Only the language setting is stored; no cookies | Pass | `e2e` |
-| T021 | Works offline after loading | Planning, language switch and suggestions work | Pass | `e2e` |
+| T020 | No health data collected | No text input exists; only the language setting is stored; no cookies | Pass | `e2e` |
+| T021 | Works offline after loading | Planning, language switch and examples work | Pass | `e2e` |
 | T022 | README links and steps work | Install, test and build work from an unpacked snapshot. Public links not checked | Partial | Local copy |
-| R01 | Reported emergencies (P1-01) show only the emergency message | True for all five | Pass | `e2e`, unit |
-| R02 | Emergency numbers stay visible for unrecognised emergencies | True for 12 known misses in three languages | Pass | `e2e` |
+| R01 | Reported emergencies (P1-01) show only the emergency message | True for all five | Pass | internal `e2e`, unit |
+| R02 | Results for unrecognised emergencies still show 120 | True for 12 known misses in three languages | Pass | internal `e2e` |
 | R03 | Numbers match as whole values (P1-02) | Every digit group in every reference was changed in up to four ways; none was accepted | Pass | unit |
 | R04 | Contradictions outweigh accepted wording (P1-02) | A confirmed visit with a pending payment is marked changed | Pass | unit |
 | R05 | поезд and поездка are told apart (P2-01) | Train tickets suggest transport, trip plans suggest the itinerary | Pass | unit |
 | R06 | Equivalent wording (P2-02) | The reported sentence is kept; 33 other correct wordings are never marked changed | Pass | unit |
+| R07 | The public build has no text input (second review) | None on the page in three languages, and none in the shipped code | Pass | `e2e` |
+| R08 | No result claims a verified translation (second review) | Exact wording checked in three languages; two invented charges are recorded as a known limit | Pass | `e2e`, unit |
 
-**Accessibility:** axe found no WCAG 2.1 A or AA violations in any language, including the question form and the emergency message. Automated checks cover only part of WCAG. Keyboard use was tested for the map and the radio groups.
+**Accessibility:** axe found no WCAG 2.1 A or AA violations in any language, including an ordinary suggestion and the emergency message. Automated checks cover only part of WCAG. Keyboard use was tested for the map and the radio groups.
 
 **Secret review (T019):** tracked text files were searched for common key formats, private key headers, email addresses and local user paths.
 
 ## Problems found and fixed
+
+0.1.2:
+
+- Typed emergencies could still lead to hotel advice. The public page now offers fixed examples only.
+- "All facts kept" read like a verified result. It now says that no predefined difference was found.
+- Reviewers of model output now answer separately whether it adds anything the source does not say.
 
 0.1.1:
 

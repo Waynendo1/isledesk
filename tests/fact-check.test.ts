@@ -18,6 +18,17 @@ describe('reviewed counterexamples (0.1.0)', () => {
   });
 });
 
+describe('known limit: additions are not seen', () => {
+  // Reported in the second review. These tests record the limit on purpose, so
+  // nobody reads "kept" as a verified translation. See the wording on the page.
+  it.each([
+    ['ID-011', 'Your visit on December 18 at 9 am is not yet confirmed. A deposit is required.'],
+    ['ID-005', '请预订花园房，不要海景房，必须付全款。'],
+  ])('%s: an invented charge is not detected', (id, text) => {
+    expect(verdict(id, text)).toBe('kept');
+  });
+});
+
 describe('number macros', () => {
   const matches = (source: string, text: string) => compile(`^.*?${source}`).test(text.normalize('NFKC'));
 

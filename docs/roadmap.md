@@ -2,9 +2,15 @@
 
 No dates are promised. An item is done when it runs and has a test.
 
+## Done in 0.1.2
+
+- Public page limited to fixed contact examples; text box moved to an internal build
+- Fact check no longer implies that a translation was verified
+- Human review records unsupported additions separately
+
 ## Done in 0.1.1
 
-- Emergency numbers always visible, example questions first
+- Emergency notice and example questions
 - Fact check with three answers, whole-number matching and contradiction checks
 - Evaluation script that takes its result from a human review
 

@@ -46,8 +46,14 @@ describe('example questions', () => {
     ]);
   });
 
-  it.each(LANGS)('%s always shows the three emergency numbers', (lang) => {
+  it.each(LANGS)('%s notice names the three emergency numbers', (lang) => {
     for (const number of ['120', '110', '119']) expect(messages[lang].ask.emergency).toContain(number);
+  });
+
+  it('never claims that a translation was verified', () => {
+    expect(messages.zh.check.verdicts.kept).toBe('未发现预设差异，仍需人工核对');
+    expect(messages.en.check.verdicts.kept).toBe('No predefined differences detected. Review manually.');
+    expect(messages.ru.check.verdicts.kept).toBe('Заданных расхождений не обнаружено. Нужна ручная проверка.');
   });
 });
 

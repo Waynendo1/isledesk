@@ -12,10 +12,10 @@ const run = (...args: string[]) => {
   const { status, stdout, stderr } = spawnSync(process.execPath, ['scripts/evaluate.mjs', ...args], { encoding: 'utf8' });
   return { status, text: stdout + stderr };
 };
-const filled = (name: string, key: 'reference' | 'drifted', human_review = '') => {
+const filled = (name: string, key: 'reference' | 'drifted', human_review = '', unsupported_additions = '') => {
   const file = join(folder, name);
   // Handwritten texts stand in for model output here. This is not a model result.
-  const outputs = rawCases.map((c) => ({ id: c.id, output: c[key], human_review }));
+  const outputs = rawCases.map((c) => ({ id: c.id, output: c[key], human_review, unsupported_additions }));
   writeFileSync(file, JSON.stringify({ model: 'handwritten text', date: 'test', outputs }));
   return file;
 };
@@ -39,14 +39,23 @@ describe('evaluate script', () => {
   it('lists every output for a person and gives no result before they have read all', () => {
     const { text } = run('score', filled('unread.json', 'reference'));
     for (const c of rawCases) expect(text).toContain(`\n${c.id}`);
-    expect(text).toContain('NO FLAG  the patterns found no problem, which is not proof: 30');
+    expect(text).toContain('NO FLAG  no predefined difference found, review manually: 30');
     expect(text).toContain('Human review: 0 of 30. There is no result yet.');
     expect(text).not.toMatch(/passed|accuracy|%/);
   });
 
   it('takes the result from the human review, not from the patterns', () => {
-    expect(run('score', filled('disagree.json', 'reference', 'error')).text).toContain('0 of 30 judged correct');
-    expect(run('score', filled('disagree.json', 'reference', 'error')).text).toContain('30 errors not flagged');
+    const { text } = run('score', filled('disagree.json', 'reference', 'error', 'yes'));
+    expect(text).toContain('0 of 30 judged correct');
+    expect(text).toContain('Unsupported additions: 30 of 30 outputs.');
+    expect(text).toContain('30 errors not flagged');
+  });
+
+  it('needs both human answers and rejects a contradiction between them', () => {
+    expect(run('score', filled('half.json', 'reference', 'correct')).text).toContain('Human review: 0 of 30. There is no result yet.');
+    const { status, text } = run('score', filled('clash.json', 'reference', 'correct', 'yes'));
+    expect(status).toBe(1);
+    expect(text).toContain('cannot be "correct"');
   });
 
   it('flags every drifted text', () => {

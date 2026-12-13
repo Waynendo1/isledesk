@@ -8,6 +8,9 @@ npm run dev            # local server with reload
 npm test               # unit tests and evaluation self-check
 npm run build          # type check, then build to dist/
 npm run test:browser   # needs a build; serves it under /isledesk/
+
+npm run dev:internal   # adds a text box for trying the keyword rules
+npm run test:internal  # builds dist-internal/ and tests that text box
 npm run screenshots    # needs a build; refreshes docs/screenshots
 
 node scripts/evaluate.mjs prompts run.json   # prompts to paste into a model
@@ -34,12 +37,13 @@ In PowerShell, set the variable first with `$env:BROWSER_CHANNEL = 'chromium'`.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` tests every push to `main` and deploys it to GitHub Pages. In the repository settings, set Pages > Source to "GitHub Actions" once.
+`.github/workflows/deploy.yml` tests every push to `main` and deploys it to GitHub Pages. Both browser suites run, but only `dist/` is published. In the repository settings, set Pages > Source to "GitHub Actions" once.
 
 ## Rules
 
 - Never put an API key in a `VITE_` variable or in `src/`. Both end up in the public page.
 - Describe a feature as working only when a test or a person has confirmed it.
-- Never present a keyword match as a safety check. Emergency numbers must stay visible without any match.
+- Never present a keyword match as a safety check, and never deploy `dist-internal/`.
+- Never call a translation verified because the checker found nothing.
 - Test rules with wording written after them. Tests written alongside the rules passed while a blind list failed almost completely.
 - Use invented data. Keep customer, company and health data out of the repository.

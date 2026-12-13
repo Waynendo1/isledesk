@@ -11,7 +11,7 @@ Nothing on this page has been built. IsleDesk makes no API calls today.
 | Answer a question | Question and verified service records | Answer with its source, or "not known" | Source must exist in the records |
 | Draft an itinerary | Trip request and available activities | The existing `Itinerary` type | Existing itinerary rules |
 
-Emergency numbers stay on screen whatever the model says. A model may recognise more emergencies than keywords do, but it must not be used to rule one out.
+Recognising emergencies is not a planned use of the model. Any future text box needs its own safety review before it goes public.
 
 ## How it would connect
 
@@ -24,7 +24,7 @@ Emergency numbers stay on screen whatever the model says. A model may recognise 
 ## Order of work
 
 1. Run the 30 evaluation cases from a local script and publish raw outputs with the model name and date.
-2. Fix checker mistakes found by reading every failure by hand.
+2. Read every output by hand, and record additions that the source does not support as a separate answer.
 3. Add harder cases where the model fails.
 4. Connect message reading behind a switch that is off by default.
 

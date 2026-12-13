@@ -1,18 +1,22 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Messages } from '../locales';
 import { localRuleProvider } from '../services/localRuleProvider';
-import type { Intent } from '../types';
+import type { Intent, Lang } from '../types';
 import { format } from '../utils/format';
+import { OwnQuestion } from './OwnQuestion';
 
 /**
- * Keyword matching cannot be trusted to notice an emergency. So the emergency
- * numbers are always visible, every suggestion repeats the caution, and a
- * question without a recognised topic gets no everyday advice.
+ * The public page offers fixed examples only. Keyword rules missed every
+ * message in a blind test of emergencies, so visitors cannot type their own.
+ *
+ * `vite build --mode internal` adds a text box for testing the rules. Vite
+ * replaces this check at build time, and the box is left out of the public files.
  */
-export function Ask({ t }: { t: Messages }) {
+const INTERNAL = import.meta.env.MODE === 'internal';
+
+export function Ask({ t, lang }: { t: Messages; lang: Lang }) {
   // A number is an example, kept as an index so it follows the page language.
   const [asked, setAsked] = useState<number | string>();
-  const [text, setText] = useState('');
   const [result, setResult] = useState<{ question: string; intent: Intent }>();
   const resultRef = useRef<HTMLDivElement>(null);
   const justAsked = useRef(false);
@@ -43,11 +47,6 @@ export function Ask({ t }: { t: Messages }) {
     setAsked(next);
   };
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    ask(text.trim());
-  };
-
   const intent = question && result?.question === question ? result.intent : undefined;
 
   return (
@@ -57,7 +56,7 @@ export function Ask({ t }: { t: Messages }) {
           <h2>{t.ask.title}</h2>
           <p>{t.ask.lead}</p>
         </div>
-        <p className="emergency" id="emergency">{t.ask.emergency}</p>
+        <p className="emergency">{t.ask.emergency}</p>
         <div className="examples" role="group" aria-label={t.ask.examplesLabel}>
           {t.ask.examples.map((example, i) => (
             <button key={i} type="button" aria-pressed={asked === i} onClick={() => ask(i)}>
@@ -65,28 +64,8 @@ export function Ask({ t }: { t: Messages }) {
             </button>
           ))}
         </div>
-        <details>
-          <summary>{t.ask.own}</summary>
-          <form onSubmit={submit} autoComplete="off">
-            <label htmlFor="question">{t.ask.label}</label>
-            <textarea
-              id="question"
-              rows={3}
-              maxLength={500}
-              value={text}
-              placeholder={t.ask.placeholder}
-              aria-describedby="emergency question-privacy"
-              onChange={(e) => {
-                setText(e.target.value);
-                setAsked(undefined);
-              }}
-            />
-            <p id="question-privacy" className="small">{t.ask.privacy}</p>
-            <button type="submit" className="button button-green">{t.ask.submit}</button>
-          </form>
-        </details>
+        {INTERNAL && <OwnQuestion lang={lang} onAsk={ask} onEdit={() => setAsked(undefined)} />}
         <div className="ask-result" role="status" ref={resultRef}>
-          {asked === '' && <p>{t.ask.empty}</p>}
           {intent && <Suggestion t={t} intent={intent} />}
         </div>
       </div>

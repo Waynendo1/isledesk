@@ -1,5 +1,5 @@
 {
-  "about": "Emergency messages written after the 0.1.1 keyword rules, without looking at the rules. None of the 30 was marked urgent. The rules were deliberately not adjusted to this list, so it stays an honest picture of how much keywords miss. This is why the page always shows emergency numbers.",
+  "about": "Emergency messages written after the 0.1.1 keyword rules, without looking at the rules. None of the 30 was marked urgent. The rules were deliberately not adjusted to this list, so it stays an honest picture of how much keywords miss. This is why the public page offers fixed examples and accepts no typed questions.",
   "date": "2026-12-13",
   "marked_urgent": 0,
   "total": 30,

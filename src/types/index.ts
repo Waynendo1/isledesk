@@ -121,6 +121,12 @@ export interface EvaluationCase {
   checks: FactCheck[];
 }
 
+/**
+ * kept:    an accepted wording was found and no predefined contradiction
+ * changed: a predefined contradiction was found
+ * unclear: neither was found
+ * None of these replaces a person reading the text.
+ */
 export type FactStatus = 'kept' | 'changed' | 'unclear';
 
 export interface FactResult {
@@ -129,9 +135,7 @@ export interface FactResult {
 }
 
 export interface TranslationReview {
-  /** True only when every fact was recognised as kept. */
-  passed: boolean;
-  /** "unclear" means a person has to read the text. */
+  /** "kept" only means that no predefined difference was found. */
   verdict: FactStatus;
   results: FactResult[];
 }

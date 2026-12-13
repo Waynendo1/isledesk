@@ -44,7 +44,7 @@ export function App() {
         <Planner t={t} lang={lang} request={request} onChange={update} />
         <FactCheck t={t} lang={lang} />
         <Explore t={t} lang={lang} />
-        <Ask t={t} />
+        <Ask t={t} lang={lang} />
         <Faq t={t} />
       </main>
       <Footer t={t} />

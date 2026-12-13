@@ -16,13 +16,13 @@ IsleDesk 0.1 is a static React and TypeScript page built with Vite. It has no se
 
 **The provider interface is async.** The rules don't need that, but a server-side model will. The interface can stay as it is when one is added.
 
-**Emergency numbers never depend on recognition.** Keywords miss most unusual descriptions of an emergency: in a blind test they caught none of 30. So the numbers are always visible, every suggestion repeats the caution, and a question without a recognised topic gets no everyday advice. Example questions come first, and free text sits behind a label that calls it a keyword demo.
+**The public page accepts no typed questions.** Keywords miss most unusual descriptions of an emergency: in a blind test they caught none of 30. So the public build shows seven fixed examples and a notice with emergency numbers. A text box for testing the rules exists only in the internal build (`npm run dev:internal`). Vite leaves it out of the public files, and a browser test checks the shipped code. This is not access control: the source is public, and the internal build must not be deployed.
 
 **Medical wording wins.** A question with a recognised medical term suggests a doctor, even if it also mentions hotels or transfers. Some harmless questions get that suggestion too, which is the safer mistake. Nothing is passed on to anyone.
 
-**The fact check has three answers.** A missing match is not proof of an error, so it is reported as unclear and left to a person. A contradicting wording outweighs an accepted one. Numbers in patterns are macros such as `<3>` or `<9:00>`, which match whole values only. A test rejects bare digits.
+**The fact check has three answers.** A missing match is not proof of an error, so it is reported as unclear and left to a person. A contradicting wording outweighs an accepted one. Even "kept" only means that no predefined difference was found, and the page says so: added fees or promises go unnoticed. Numbers in patterns are macros such as `<3>` or `<9:00>`, which match whole values only. A test rejects bare digits.
 
-**The brief excludes free text.** It is built only from form choices. Anything typed into the question box stays out, because people may include health details.
+**The brief contains no free text.** It is built only from form choices, so no health details can end up in it.
 
 **Asset paths are relative.** The same build works at a domain root and under `/isledesk/` on GitHub Pages. Browser tests run under that path.
 
