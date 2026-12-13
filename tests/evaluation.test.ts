@@ -28,8 +28,8 @@ describe('evaluation dataset', () => {
     expect(c.source_language).not.toBe(c.target_language);
     expect(LANGS).toContain(c.source_language);
     expect(LANGS).toContain(c.target_language);
-    expect(checkFacts(c.reference, c.checks).results.filter((r) => !r.passed)).toEqual([]);
-    expect(checkFacts(c.drifted, c.checks).passed).toBe(false);
+    expect(checkFacts(c.reference, c.checks).results.filter((r) => r.status !== 'kept')).toEqual([]);
+    expect(checkFacts(c.drifted, c.checks).verdict).not.toBe('kept');
   });
 
   it('has a translated label for every fact shown on the page', () => {

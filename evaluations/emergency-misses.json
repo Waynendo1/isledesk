@@ -1,0 +1,11 @@
+{
+  "about": "Emergency messages written after the 0.1.1 keyword rules, without looking at the rules. None of the 30 was marked urgent. The rules were deliberately not adjusted to this list, so it stays an honest picture of how much keywords miss. This is why the page always shows emergency numbers.",
+  "date": "2026-12-13",
+  "marked_urgent": 0,
+  "total": 30,
+  "messages": {
+    "zh": ["老公心口疼得直冒冷汗", "孩子被热水烫得很严重", "爷爷眼睛翻白了", "我朋友喝多了怎么推都没用", "她被蛇咬了", "有人被压在车下面", "宝宝一直抽个不停", "他割腕了", "妈妈突然看不见东西了", "胳膊断了骨头露出来"],
+    "en": ["my dad has crushing pressure in his chest", "she was bitten by a snake", "his eyes rolled back and he is shaking", "the baby is floppy and will not feed", "he cut his wrists", "I think my wife is having a baby right now", "his throat is swelling up after the shrimp", "she suddenly cannot see", "he was hit by a bus", "bone is sticking out of his leg"],
+    "ru": ["его укусила змея", "у ребёнка пена изо рта", "горло опухло после креветок", "он порезал вены", "жена рожает прямо сейчас", "его сбила машина", "закатил глаза и трясётся", "внезапно ослеп", "сильно обгорел, кожа слезает", "кость торчит из ноги"]
+  }
+}

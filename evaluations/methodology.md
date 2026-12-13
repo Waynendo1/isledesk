@@ -22,23 +22,40 @@ Each case has a source message, expected facts, failure conditions, a `reference
 
 ## Checker
 
-Each check is a pattern that must appear or must not appear. A case passes when every check passes. The same checker runs on the web page and in the tests.
+Each fact gets one of three answers:
 
-`npm run eval:selfcheck` confirms that all 30 reference texts pass and all 30 drifted texts fail. This tests the checker, not a model.
+- **Kept:** an accepted wording was found, and nothing contradicts it.
+- **Changed:** a contradicting wording was found, even if an accepted one is there too.
+- **Unclear:** neither was found. A person has to read it.
+
+Numbers are matched as whole values, so 13 is never accepted as 3. The same checker runs on the web page and in the tests.
+
+`npm run eval:selfcheck` confirms that all 30 reference texts are kept and none of the 30 drifted texts is. This tests the checker, not a model.
+
+### How often the checker is wrong
+
+After the patterns were written, 40 new translations were composed without looking at them. This was the first run:
+
+| Text | Kept | Unclear | Changed |
+| --- | --- | --- | --- |
+| 20 correct | 8 | 10 | 2 wrongly |
+| 20 wrong | 4 wrongly | 10 | 6 |
+
+Four of the six mistakes were then fixed. The texts and numbers are in [checker-blind-run.json](checker-blind-run.json). A count of "kept" answers is therefore not a model accuracy, and the script never prints one.
 
 ## Running a model
 
-`node scripts/evaluate.mjs prompts run.json` writes 30 prompts to a file. Paste in each model output, then run `node scripts/evaluate.mjs score run.json`. The script makes no API calls.
+`node scripts/evaluate.mjs prompts run.json` writes 30 prompts to a file. Paste in each model output, then run `node scripts/evaluate.mjs score run.json`. It sorts all 30 outputs for reading. Set `human_review` to `correct` or `error` for every one, then run it again. The script makes no API calls and gives no result until all 30 have been read.
 
 1. Give the model only the source message, its language and the target language. The script keeps expected facts out of the prompt.
 2. Record the exact model name, date, settings, prompt and raw output.
 3. Run each case several times, because output varies.
-4. Read every failure by hand. Mark it as a model error or a checker error, and publish both counts.
-5. Read a sample of passes too, to find errors the patterns miss.
+4. Read every output by hand, including those with no flag.
+5. Publish the human result together with the number of checker mistakes.
 
 ## Limits
 
 - Thirty cases can reveal kinds of failure. They are too few to rank models.
-- Patterns can reject a correct but unusual wording, or miss an error nobody described.
+- Patterns can question a correct but unusual wording, or miss an error nobody described.
 - The same person prepared the messages and the checks with AI assistance, so blind spots may be shared. The Russian cases need an independent reader.
 - Fluency, tone and cultural fit are not measured.

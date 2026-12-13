@@ -2,10 +2,16 @@
 
 No dates are promised. An item is done when it runs and has a test.
 
-## Done in 0.1
+## Done in 0.1.1
+
+- Emergency numbers always visible, example questions first
+- Fact check with three answers, whole-number matching and contradiction checks
+- Evaluation script that takes its result from a human review
+
+## Done in 0.1.0
 
 - Chinese, English and Russian interface
-- Rule-based planner, question routing and coordinator brief
+- Rule-based planner, contact suggestions and coordinator brief
 - Fact check with 30 handwritten cases
 - Unit, browser and accessibility tests
 

@@ -2,7 +2,7 @@
 
 **Across languages. Closer to care.**
 
-IsleDesk is a multilingual planner for wellness trips to Hainan, China. A traveler makes a few choices in Chinese, English or Russian. IsleDesk returns a day-by-day plan, a list of what still needs confirming, and a brief that a local coordinator can read in their own language.
+IsleDesk is a multilingual planner for wellness trips to Hainan, China. A traveler makes a few choices in Chinese, English or Russian. IsleDesk builds a sample day-by-day plan, lists what still needs confirming, and prepares a brief in any of the three languages to share with a coordinator.
 
 [Live demo](https://waynendo1.github.io/isledesk/) · [中文说明](README.zh-CN.md) · [Test report](TEST_REPORT.md)
 
@@ -18,10 +18,10 @@ One wellness trip can involve a hotel, a driver, an interpreter and several venu
 
 - **Three full interfaces.** Switching between Chinese, English and Russian keeps every choice.
 - **Trip planner.** Plans for 2, 3, 5 or 7 days by destination, interests and pace, with transfer and interpreter needs marked.
-- **Coordinator brief.** The same facts in any of the three languages, to copy or download. It always states that no request has been sent.
+- **Coordinator brief.** The same facts in any of the three languages, to copy or download and share yourself. IsleDesk sends nothing, and the brief says so.
 - **Service directory.** Twelve sample listings in six categories. Unknown prices and availability are shown as not confirmed.
-- **Question routing.** Keyword rules sort a question into seven topics. Anything medical goes to a qualified professional, and emergency wording shows the local ambulance number.
-- **Fact check.** Compares a translation with the facts in the original message: date, time, amount and booking state.
+- **Contact suggestions.** Keyword rules suggest who could answer a question, such as a doctor for medical wording. They can miss or misread a question, so emergency numbers are always on screen. No question is passed on to anyone.
+- **Fact check.** Looks for changed dates, times, amounts and booking states in a translation. It marks each fact as kept, changed or needing a person to read it.
 
 | Planner | Fact check |
 | --- | --- |
@@ -33,7 +33,7 @@ Russian and mobile views are in [docs/screenshots](docs/screenshots).
 
 Rules can fill a schedule. They can't read a free-form message in Russian and pass it on in Chinese without changing its meaning. That is the job planned for Grok, along with answers grounded in verified service records and structured itineraries. See the [integration plan](docs/grok-integration.md).
 
-The repository already contains the test for that job: [30 multilingual cases](evaluations/cases.json) covering dates, prices, booking states, sources, escalation, constraints and missing information. Each case has a faithful text and a deliberately wrong one, both written by hand, and the checker tells them apart in all 30. **No model has been run on these cases, so there are no accuracy figures yet.** The [methodology](evaluations/methodology.md) explains the limits.
+The repository already contains test material for that job: [30 multilingual cases](evaluations/cases.json) covering dates, prices, booking states, sources, escalation, constraints and missing information. A pattern checker sorts outputs for a reader, and a person decides whether each one is correct. **No model has been run on these cases, so there are no results yet.** The [methodology](evaluations/methodology.md) shows how often the checker itself is wrong.
 
 ## Run it
 
@@ -68,8 +68,8 @@ Plans are stored as IDs and worded only when shown, so a language switch cannot 
 
 ## Limits
 
-- Question routing matches keywords. It misses unusual wording and sends some harmless questions to a professional on purpose.
-- The fact check finds the errors each case describes. It does not judge fluency.
+- Contact suggestions match keywords. In a blind test, none of [30 emergency messages](evaluations/emergency-misses.json) was recognised as urgent. Never rely on this page in an emergency.
+- The fact check finds only errors described in advance and does not judge fluency. In a blind test it let 4 of 20 wrong translations through.
 - Bookings, payments, accounts and live staff do not exist in this version.
 - The Russian text has not been reviewed by a second native or professional reader.
 

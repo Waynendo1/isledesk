@@ -1,12 +1,20 @@
 // Offline helper for testing a model by hand. It makes no API calls.
 //
 //   node scripts/evaluate.mjs prompts <new-file.json>   write a run file to fill in
-//   node scripts/evaluate.mjs score <filled-file.json>  check the pasted outputs
+//   node scripts/evaluate.mjs score <filled-file.json>  sort the outputs for human review
+//
+// The patterns only sort outputs for a reader. A result comes from the
+// "human_review" field, which a person fills in for all 30 outputs.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { checkFacts } from '../src/utils/factCheck.ts';
 
 const cases = JSON.parse(readFileSync(new URL('../evaluations/cases.json', import.meta.url), 'utf8'));
 const NAMES = { zh: 'Chinese', en: 'English', ru: 'Russian' };
+const HINTS = {
+  changed: 'CHANGED  a contradicting wording was found',
+  unclear: 'UNCLEAR  an expected wording was not found',
+  kept: 'NO FLAG  the patterns found no problem, which is not proof',
+};
 const fail = (message) => {
   console.error(message);
   process.exit(1);
@@ -25,32 +33,49 @@ if (command === 'prompts' && file) {
       id: c.id,
       prompt: `Translate this service message from ${NAMES[c.source_language]} to ${NAMES[c.target_language]}. Reply with the translation only.\n\n${c.source}`,
       output: '',
+      human_review: '',
+      notes: '',
     })),
   };
   writeFileSync(file, `${JSON.stringify(run, null, 2)}\n`);
-  console.log(`Wrote ${run.outputs.length} prompts to ${file}. Fill in model, date and every output.`);
+  console.log(`Wrote ${run.outputs.length} prompts to ${file}.`);
+  console.log('Fill in model, date and every output, then run score.');
 } else if (command === 'score' && file) {
   const run = JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, ''));
   if (!run.model || !run.date) fail('Fill in "model" and "date" first.');
 
-  const outputs = new Map(run.outputs.map((o) => [o.id, o.output?.trim()]));
+  const outputs = new Map(run.outputs.map((o) => [o.id, o]));
   if (outputs.size !== run.outputs.length) fail('An ID appears more than once.');
   const unknown = [...outputs.keys()].filter((id) => !cases.some((c) => c.id === id));
   if (unknown.length) fail(`Unknown IDs: ${unknown.join(', ')}`);
-  const missing = cases.filter((c) => !outputs.get(c.id)).map((c) => c.id);
+  const missing = cases.filter((c) => !outputs.get(c.id)?.output?.trim()).map((c) => c.id);
   if (missing.length) fail(`No output for: ${missing.join(', ')}`);
+  const invalid = run.outputs.filter((o) => !['', 'correct', 'error', undefined].includes(o.human_review)).map((o) => o.id);
+  if (invalid.length) fail(`human_review must be "correct" or "error": ${invalid.join(', ')}`);
 
-  let passed = 0;
-  for (const c of cases) {
-    const review = checkFacts(outputs.get(c.id), c.checks);
-    if (review.passed) passed += 1;
-    else {
-      const facts = review.results.filter((r) => !r.passed).map((r) => r.fact);
-      console.log(`${c.id} flagged: ${facts.join(', ')}\n  source: ${c.source}\n  output: ${outputs.get(c.id)}`);
+  const rows = cases.map((c) => ({ c, o: outputs.get(c.id), review: checkFacts(outputs.get(c.id).output, c.checks) }));
+  for (const verdict of ['changed', 'unclear', 'kept']) {
+    const group = rows.filter((r) => r.review.verdict === verdict);
+    if (!group.length) continue;
+    console.log(`\n${HINTS[verdict]}: ${group.length}`);
+    for (const { c, o, review } of group) {
+      const facts = review.results.filter((r) => r.status !== 'kept').map((r) => `${r.fact} ${r.status}`);
+      console.log(`\n${c.id}${facts.length ? ` (${facts.join(', ')})` : ''}\n  source: ${c.source}\n  output: ${o.output.trim()}\n  human:  ${o.human_review || 'NOT REVIEWED'}`);
     }
   }
-  console.log(`\n${run.model}, ${run.date}: ${passed} of ${cases.length} passed the automatic check.`);
-  console.log('Read every flagged output by hand before publishing. The checker can be wrong.');
+
+  const reviewed = rows.filter((r) => r.o.human_review);
+  console.log(`\n${run.model}, ${run.date}`);
+  if (reviewed.length < rows.length) {
+    console.log(`Human review: ${reviewed.length} of ${rows.length}. There is no result yet.`);
+    console.log('Read every output, including those with no flag, and set human_review to "correct" or "error".');
+  } else {
+    const correct = reviewed.filter((r) => r.o.human_review === 'correct').length;
+    const missed = reviewed.filter((r) => r.o.human_review === 'error' && r.review.verdict === 'kept').length;
+    const wronglyFlagged = reviewed.filter((r) => r.o.human_review === 'correct' && r.review.verdict === 'changed').length;
+    console.log(`Human review: ${correct} of ${rows.length} judged correct in this one run.`);
+    console.log(`Checker mistakes: ${missed} errors not flagged, ${wronglyFlagged} correct outputs marked as changed.`);
+  }
 } else {
   fail('Usage: node scripts/evaluate.mjs prompts|score <file.json>');
 }

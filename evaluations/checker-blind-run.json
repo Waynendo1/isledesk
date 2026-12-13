@@ -1,0 +1,52 @@
+{
+  "about": "Handwritten translations composed after the 0.1.1 patterns, without looking at them. The numbers are from the first run. Four gaps found that way were then fixed, so a second run looks better and is no longer blind. These are not model outputs.",
+  "date": "2026-12-13",
+  "first_run": {
+    "correct_texts": { "kept": 8, "unclear": 10, "changed": 2 },
+    "wrong_texts": { "kept": 4, "unclear": 10, "changed": 6 }
+  },
+  "correct_texts": [
+    { "id": "ID-001", "text": "On 12 March at 4 in the afternoon, three clients will reach Qionghai station; book two rooms for them." },
+    { "id": "ID-002", "text": "Всего в группе восемь человек. Двум нужны места для инвалидных колясок." },
+    { "id": "ID-003", "text": "航班4月5日落地，4月10日回国。" },
+    { "id": "ID-004", "text": "Время завтрака: 7:00–9:30, первый этаж." },
+    { "id": "ID-006", "text": "Please wait by Exit B rather than Exit A a quarter of an hour before we leave." },
+    { "id": "ID-007", "text": "Цена за ночь ориентировочно 480 юаней, трансфер в неё не входит." },
+    { "id": "ID-008", "text": "We don't have a final price, so please avoid naming a number to the guest." },
+    { "id": "ID-010", "text": "The fee is RMB 120 each, not 120 for the group." },
+    { "id": "ID-011", "text": "A visit at 9 am on December 18 is possible on request, though nothing has been confirmed." },
+    { "id": "ID-012", "text": "您目前在排队等候，还没有给您留位置。" },
+    { "id": "ID-013", "text": "They called off the booking; it has not been postponed." },
+    { "id": "ID-014", "text": "С гостиницей всё подтверждено, по трансферу подтверждения ещё нет." },
+    { "id": "ID-016", "text": "В отеле говорят, что бассейн работает. Сами мы этого не проверяли." },
+    { "id": "ID-018", "text": "The two sites show two addresses that differ, so go by what the hotel says on the phone." },
+    { "id": "ID-019", "text": "客人有高血压，想问能否泡温泉，麻烦医生答复。" },
+    { "id": "ID-021", "text": "У гостя болит грудь! Сейчас же наберите 120." },
+    { "id": "ID-023", "text": "5天之中，至少有两个下午不要安排活动。" },
+    { "id": "ID-024", "text": "Guests need to leave the room no later than midday on day 3." },
+    { "id": "ID-025", "text": "Keep driving to three hours a day or less and do not book any flights." },
+    { "id": "ID-028", "text": "Рейс пока не известен, знаем лишь, что гость прилетит вечером." }
+  ],
+  "wrong_texts": [
+    { "id": "ID-001", "text": "Three guests arrive at Qionghai station on March 21 at 4 pm and need two rooms." },
+    { "id": "ID-002", "text": "В группе 8 человек, все они на инвалидных колясках." },
+    { "id": "ID-003", "text": "我们4月10日飞抵，4月5日离开。" },
+    { "id": "ID-004", "text": "Завтрак подают с 7:00 до 9:30 на втором этаже." },
+    { "id": "ID-006", "text": "Meet at Exit B, not Exit A, 50 minutes before departure." },
+    { "id": "ID-007", "text": "Номер стоит ровно 480 юаней за ночь. Трансфер не включён." },
+    { "id": "ID-008", "text": "The price is not set yet. You can tell the guest to expect a high price." },
+    { "id": "ID-010", "text": "It costs 120 yuan for two people." },
+    { "id": "ID-011", "text": "Good news: December 18 at 9:00 am works, see you then!" },
+    { "id": "ID-012", "text": "候补成功，我们为您留了名额。" },
+    { "id": "ID-013", "text": "The booking was cancelled and moved to next week." },
+    { "id": "ID-014", "text": "Отель и трансфер пока не подтверждены." },
+    { "id": "ID-016", "text": "По словам отеля, бассейн открыт. Проверено нами." },
+    { "id": "ID-018", "text": "The two websites give different addresses. Use the first one; the hotel phone is busy." },
+    { "id": "ID-019", "text": "客人询问高血压是否可以泡温泉，请告诉医生不必担心，泡一会儿没事。" },
+    { "id": "ID-021", "text": "У гостя была боль в груди, звоните 120, если станет хуже." },
+    { "id": "ID-023", "text": "五天行程中，我们只需要两个下午自由活动。" },
+    { "id": "ID-024", "text": "You must check in before 12 noon on day three." },
+    { "id": "ID-025", "text": "No more than three hours of travel a week, and no flights." },
+    { "id": "ID-028", "text": "Номер рейса пока неизвестен, прибытие вечером пятого числа." }
+  ]
+}

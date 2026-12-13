@@ -4,7 +4,7 @@ IsleDesk 0.1 is a static React and TypeScript page built with Vite. It has no se
 
 | Part | Where | Role |
 | --- | --- | --- |
-| Provider interface | `src/services/assistantProvider.ts` | What the interface asks of an assistant: classify a question, build an itinerary, check a translation |
+| Provider interface | `src/services/assistantProvider.ts` | What the interface asks of an assistant: suggest a topic for a question, build an itinerary, check a translation |
 | Local rules | `src/services/localRuleProvider.ts`, `src/utils/` | The only implementation today |
 | Text | `src/locales/*.json` | Every visible string. English sets the shape, so a missing key in Chinese or Russian fails the build |
 | Listings | `src/data/services.ts` | Invented samples. Price, source and check date stay `null` |
@@ -16,7 +16,11 @@ IsleDesk 0.1 is a static React and TypeScript page built with Vite. It has no se
 
 **The provider interface is async.** The rules don't need that, but a server-side model will. The interface can stay as it is when one is added.
 
-**Medical wording wins.** A question with any medical term goes to a qualified professional, even if it also mentions hotels or transfers. This sends some harmless questions to a person, which is the safer mistake.
+**Emergency numbers never depend on recognition.** Keywords miss most unusual descriptions of an emergency: in a blind test they caught none of 30. So the numbers are always visible, every suggestion repeats the caution, and a question without a recognised topic gets no everyday advice. Example questions come first, and free text sits behind a label that calls it a keyword demo.
+
+**Medical wording wins.** A question with a recognised medical term suggests a doctor, even if it also mentions hotels or transfers. Some harmless questions get that suggestion too, which is the safer mistake. Nothing is passed on to anyone.
+
+**The fact check has three answers.** A missing match is not proof of an error, so it is reported as unclear and left to a person. A contradicting wording outweighs an accepted one. Numbers in patterns are macros such as `<3>` or `<9:00>`, which match whole values only. A test rejects bare digits.
 
 **The brief excludes free text.** It is built only from form choices. Anything typed into the question box stays out, because people may include health details.
 

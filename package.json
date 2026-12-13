@@ -1,8 +1,8 @@
 {
   "name": "isledesk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "A multilingual wellness travel assistant for Hainan: service discovery, itinerary planning and human-in-the-loop coordination.",
+  "description": "A multilingual planner for wellness trips to Hainan. Rule-based prototype with sample data.",
   "license": "MIT",
   "type": "module",
   "engines": {

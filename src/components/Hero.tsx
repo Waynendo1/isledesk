@@ -20,7 +20,7 @@ export function Hero({ t, region, onRegion }: HeroProps) {
             <a className="button button-gold" href="#plan">{t.hero.start}</a>
             <a className="button button-line" href="#explore">{t.hero.explore}</a>
           </div>
-          <p className="hero-note">{t.hero.note}</p>
+          <p className="hero-note">{t.hero.note} <a href="#check">{t.hero.checkLink}</a></p>
         </div>
         <figure className="hero-map">
           <IslandMap t={t} region={region} onRegion={onRegion} />

@@ -6,12 +6,12 @@ Nothing on this page has been built. IsleDesk makes no API calls today.
 
 | Task | Input | Output | Checked by |
 | --- | --- | --- | --- |
-| Read a message | Free text in zh, en or ru | Topic, stated facts and missing facts as JSON | Schema, then the fact check |
-| Pass it on | Structured facts and a target language | A message for the coordinator or traveler | Fact check against the source |
+| Read a message | Free text in zh, en or ru | Topic, stated facts and missing facts as JSON | Schema, the fact check, then a person |
+| Word it in another language | Structured facts and a target language | A draft message for the coordinator or traveler | Fact check, then a person |
 | Answer a question | Question and verified service records | Answer with its source, or "not known" | Source must exist in the records |
 | Draft an itinerary | Trip request and available activities | The existing `Itinerary` type | Existing itinerary rules |
 
-Medical routing stays rule-based and runs first. A model can add an escalation but cannot remove one.
+Emergency numbers stay on screen whatever the model says. A model may recognise more emergencies than keywords do, but it must not be used to rule one out.
 
 ## How it would connect
 

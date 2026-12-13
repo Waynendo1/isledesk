@@ -9,6 +9,9 @@ npm test               # unit tests and evaluation self-check
 npm run build          # type check, then build to dist/
 npm run test:browser   # needs a build; serves it under /isledesk/
 npm run screenshots    # needs a build; refreshes docs/screenshots
+
+node scripts/evaluate.mjs prompts run.json   # prompts to paste into a model
+node scripts/evaluate.mjs score run.json     # sorts outputs for human review
 ```
 
 Browser tests use Microsoft Edge by default. On a machine without Edge:
@@ -25,7 +28,8 @@ In PowerShell, set the variable first with `$env:BROWSER_CHANNEL = 'chromium'`.
 - **Text:** edit all three files in `src/locales`. Tests fail on missing keys, mismatched placeholders and text left in the wrong language.
 - **Activity:** add it to `ACTIVITIES` in `src/utils/itinerary.ts` and to `activities` in each locale.
 - **Listing:** add it to `src/data/services.ts`. Tests currently require every listing to be a labelled sample. Change that rule only together with a way to record who checked a real listing and when.
-- **Evaluation case:** add it to `evaluations/cases.json` and update the expected counts in `tests/evaluation.test.ts`.
+- **Evaluation case:** add it to `evaluations/cases.json` and update the expected counts in `tests/evaluation.test.ts`. Write numbers as `<3>` or `<9:30>` and other values as `<!3>` or `<!9:30>`; the syntax is described in `src/utils/factCheck.ts`. Add `conflicts` for wordings that contradict the fact.
+- **Keyword rules:** edit `src/utils/triage.ts`. Use `ruWord` when a Russian ending changes the meaning, as in поезд and поездка. Do not tune the rules to `evaluations/emergency-misses.json`: it documents what they miss.
 - **Destination:** add it to `REGIONS`, the locales and `MARKERS` in `src/components/IslandMap.tsx`.
 
 ## Deployment
@@ -36,4 +40,6 @@ In PowerShell, set the variable first with `$env:BROWSER_CHANNEL = 'chromium'`.
 
 - Never put an API key in a `VITE_` variable or in `src/`. Both end up in the public page.
 - Describe a feature as working only when a test or a person has confirmed it.
+- Never present a keyword match as a safety check. Emergency numbers must stay visible without any match.
+- Test rules with wording written after them. Tests written alongside the rules passed while a blind list failed almost completely.
 - Use invented data. Keep customer, company and health data out of the repository.

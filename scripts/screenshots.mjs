@@ -6,6 +6,8 @@ import { chromium } from '@playwright/test';
 const PORT = '4181';
 const url = `http://127.0.0.1:${PORT}/isledesk/`;
 const out = 'docs/screenshots';
+// Keeps the sticky header out of section images.
+const style = '.header { position: static; }';
 await mkdir(out, { recursive: true });
 
 const server = spawn(process.execPath, ['scripts/serve-subpath.mjs'], { env: { ...process.env, PORT } });
@@ -19,8 +21,11 @@ try {
     await desktop.locator('.days').waitFor();
     await desktop.evaluate(() => document.fonts.ready);
     await desktop.screenshot({ path: `${out}/home-${lang}.png` });
-    await desktop.locator('#plan').screenshot({ path: `${out}/planner-${lang}.png` });
-    await desktop.locator('#check').screenshot({ path: `${out}/fact-check-${lang}.png` });
+    await desktop.locator('#plan').screenshot({ path: `${out}/planner-${lang}.png`, style });
+    await desktop.locator('#check').screenshot({ path: `${out}/fact-check-${lang}.png`, style });
+    await desktop.locator('.examples button').last().click();
+    await desktop.locator('.urgent').waitFor();
+    await desktop.locator('#ask').screenshot({ path: `${out}/questions-${lang}.png`, style });
     if (process.argv.includes('--full')) await desktop.screenshot({ path: `test-results/full-${lang}.png`, fullPage: true });
     await desktop.close();
 

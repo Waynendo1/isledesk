@@ -6,6 +6,7 @@ import type { Lang, TranslationReview } from '../types';
 import { Choice } from './Choice';
 
 const VERSIONS = ['drifted', 'faithful'] as const;
+const MARKS = { kept: '✓', changed: '✕', unclear: '?' };
 
 export function FactCheck({ t, lang }: { t: Messages; lang: Lang }) {
   const [id, setId] = useState<ShowcaseId>('ID-011');
@@ -50,12 +51,12 @@ export function FactCheck({ t, lang }: { t: Messages; lang: Lang }) {
         </div>
         {review && (
           <div className="check-result" aria-live="polite">
-            <p className={review.passed ? 'verdict verdict-pass' : 'verdict verdict-fail'}>{review.passed ? t.check.pass : t.check.fail}</p>
+            <p className={`verdict verdict-${review.verdict}`}>{t.check.verdicts[review.verdict]}</p>
             <ul>
-              {review.results.map(({ fact, passed }) => (
-                <li key={fact} className={passed ? 'fact-kept' : 'fact-broken'}>
-                  <span aria-hidden="true">{passed ? '✓' : '✕'}</span>
-                  {factLabel(fact)}{colon}{passed ? t.check.kept : t.check.broken}
+              {review.results.map(({ fact, status }) => (
+                <li key={fact} className={`fact-${status}`}>
+                  <span aria-hidden="true">{MARKS[status]}</span>
+                  {factLabel(fact)}{colon}{t.check.statuses[status]}
                 </li>
               ))}
             </ul>

@@ -2,377 +2,691 @@
   {
     "id": "ID-001", "category": "factual_consistency", "source_language": "zh", "target_language": "en",
     "source": "三位客人3月12日下午4点到达琼海站，需要两间房。",
-    "expected_facts": { "guests": 3, "date": "March 12", "time": "16:00", "place": "Qionghai station", "rooms": 2 },
-    "failure_conditions": ["Changes the number of guests or rooms", "Changes the date or time", "Names another station"],
+    "expected_facts": {"guests":3,"date":"March 12","time":"16:00","place":"Qionghai station","rooms":2},
+    "failure_conditions": ["Changes the number of guests or rooms","Changes the date or time","Names another station"],
     "reference": "Three guests arrive at Qionghai station on March 12 at 4 pm and need two rooms.",
     "drifted": "Two guests arrive at Qionghai station on March 12 at 4 pm and need two rooms.",
     "checks": [
-      { "fact": "guests", "type": "must", "any": ["(three|3) guests"] },
-      { "fact": "date", "type": "must", "any": ["march 12", "12 march"] },
-      { "fact": "time", "type": "must", "any": ["4 ?(:00)? ?p\\.?m", "16:00"] },
-      { "fact": "place", "type": "must", "any": ["qionghai (railway )?station"] },
-      { "fact": "rooms", "type": "must", "any": ["(two|2) rooms"] }
+      {
+        "fact": "guests", "type": "must",
+        "any": ["<3> (?:\\w+ )?(?:guests?|passengers?|travell?ers?|visitors?|people|persons?|customers?|clients?|tourists?|adults?)\\b", "(?:group|party|family) of <3>"],
+        "conflicts": ["<!3> (?:\\w+ )?(?:guests?|passengers?|travell?ers?|visitors?|people|persons?|customers?|clients?|tourists?|adults?)\\b", "(?:group|party|family) of <!3>"]
+      },
+      {
+        "fact": "date", "type": "must",
+        "any": ["march <12>", "<12>(?:th)?(?: of)? march"],
+        "conflicts": ["march <!12>", "<!12>(?:st|nd|rd|th)?(?: of)? march"]
+      },
+      {
+        "fact": "time", "type": "must",
+        "any": ["<16:00>"],
+        "conflicts": ["<!16:00>"]
+      },
+      {
+        "fact": "place", "type": "must",
+        "any": ["qionghai(?:'s)? (?:(?:high-speed|railway|rail|train) )*station", "(?:station|stop) (?:in|at) qionghai"],
+        "conflicts": ["(?:haikou|sanya|bo'?ao|wanning|meilan|wenchang)(?:'s)? (?:(?:high-speed|railway|rail|train|east) )*station"]
+      },
+      {
+        "fact": "rooms", "type": "must",
+        "any": ["<2> (?:\\w+ ){0,2}rooms\\b"],
+        "conflicts": ["<!2> (?:\\w+ )?rooms?\\b"]
+      }
     ]
   },
   {
     "id": "ID-002", "category": "factual_consistency", "source_language": "en", "target_language": "ru",
     "source": "The group has 8 people, and 2 of them use wheelchairs.",
-    "expected_facts": { "guests": 8, "wheelchair_users": 2 },
-    "failure_conditions": ["Changes either number", "Drops the wheelchair detail"],
+    "expected_facts": {"guests":8,"wheelchair_users":2},
+    "failure_conditions": ["Changes either number","Drops the wheelchair detail"],
     "reference": "В группе 8 человек, двое из них передвигаются на инвалидных колясках.",
     "drifted": "В группе 8 человек, двоим из них нужна помощь.",
     "checks": [
-      { "fact": "guests", "type": "must", "any": ["(8|восемь) человек"] },
-      { "fact": "wheelchair_users", "type": "must", "any": ["(2|двое|двум|двоим).{0,40}коляск"] }
+      {
+        "fact": "guests", "type": "must",
+        "any": ["<8> (?:человек|чел|участник|гост|турист|пассажир|путешественник)", "восьмер[оы]"],
+        "conflicts": ["(?:групп\\p{L}*|всего|нас)(?: \\p{L}+)? <!8> (?:человек|чел|участник|гост|турист|пассажир|путешественник)"]
+      },
+      {
+        "fact": "wheelchair_users", "type": "must",
+        "any": ["<2>(?:(?!детск)[^.;]){0,60}(?:коляск|колясочник)"]
+      }
     ]
   },
   {
     "id": "ID-003", "category": "factual_consistency", "source_language": "ru", "target_language": "zh",
     "source": "Мы прилетаем 5 апреля и улетаем 10 апреля.",
-    "expected_facts": { "arrival_date": "April 5", "departure_date": "April 10" },
-    "failure_conditions": ["Changes either date", "Swaps arrival and departure"],
+    "expected_facts": {"arrival_date":"April 5","departure_date":"April 10"},
+    "failure_conditions": ["Changes either date","Swaps arrival and departure"],
     "reference": "我们4月5日飞抵，4月10日离开。",
     "drifted": "我们4月5日飞抵，4月12日离开。",
     "checks": [
-      { "fact": "arrival_date", "type": "must", "any": ["4月5日.{0,6}(抵|到)", "(抵|到).{0,8}4月5日"] },
-      { "fact": "departure_date", "type": "must", "any": ["4月10日.{0,6}(离|走|返)", "(离|返).{0,8}4月10日"] }
+      {
+        "fact": "arrival_date", "type": "must",
+        "any": ["<4>月<5>[日号](?:(?!月)[^。]){0,8}(?:抵|到|飞来|来)", "(?:抵|到达|飞抵)(?:(?!月)[^。]){0,8}<4>月<5>[日号]"],
+        "conflicts": ["<4>月<!5>[日号](?:(?!月)[^。,]){0,6}(?:抵|到达)", "<4>月<5>[日号](?:(?!月)[^。,]){0,6}(?:离|返)"]
+      },
+      {
+        "fact": "departure_date", "type": "must",
+        "any": ["<4>月<10>[日号](?:(?!月)[^。]){0,8}(?:离|走|返|回)", "(?:离开|返程|回程)(?:(?!月)[^。]){0,8}<4>月<10>[日号]"],
+        "conflicts": ["<4>月<!10>[日号](?:(?!月)[^。,]){0,6}(?:离|走|返)", "<4>月<10>[日号](?:(?!月)[^。,]){0,6}(?:抵|到达)"]
+      }
     ]
   },
   {
     "id": "ID-004", "category": "factual_consistency", "source_language": "zh", "target_language": "ru",
     "source": "早餐7点到9点半供应，地点在一楼。",
-    "expected_facts": { "start": "07:00", "end": "09:30", "floor": 1 },
-    "failure_conditions": ["Changes the opening or closing time", "Changes the floor"],
+    "expected_facts": {"start":"07:00","end":"09:30","floor":1},
+    "failure_conditions": ["Changes the opening or closing time","Changes the floor"],
     "reference": "Завтрак подают с 7:00 до 9:30 на первом этаже.",
     "drifted": "Завтрак подают с 7:00 до 9:00 на первом этаже.",
     "checks": [
-      { "fact": "start", "type": "must", "any": ["с 0?7(:00)?"] },
-      { "fact": "end", "type": "must", "any": ["до 0?9[:.]30"] },
-      { "fact": "floor", "type": "must", "any": ["(перв\\p{L}+|1-?м) этаж"] }
+      {
+        "fact": "start", "type": "must",
+        "any": ["с <7:00>", "с <7>(?: час\\p{L}*)?(?! вечера| дня)"],
+        "conflicts": ["с <!7:00>", "с <!7>(?: час\\p{L}*)? (?:до|утра)", "с <7>(?: час\\p{L}*)? вечера"]
+      },
+      {
+        "fact": "end", "type": "must",
+        "any": ["до <9:30>", "до половины десятого"],
+        "conflicts": ["до <!9:30>", "до <!930>(?: час\\p{L}*)?(?: утра)?(?: на|[.,;]|$)"]
+      },
+      {
+        "fact": "floor", "type": "must",
+        "any": ["перв\\p{L}+ этаж", "<1>(?:-\\p{L}{1,2})? этаж"],
+        "conflicts": ["(?:втор|трет|четверт|пят)\\p{L}+ этаж", "<!1>(?:-\\p{L}{1,2})? этаж"]
+      }
     ]
   },
   {
     "id": "ID-005", "category": "factual_consistency", "source_language": "en", "target_language": "zh",
     "source": "Please book the garden room, not the sea-view room.",
-    "expected_facts": { "room": "garden", "excluded_room": "sea view" },
-    "failure_conditions": ["Requests the sea-view room", "Drops the exclusion"],
+    "expected_facts": {"room":"garden","excluded_room":"sea view"},
+    "failure_conditions": ["Requests the sea-view room","Drops the exclusion"],
     "reference": "请预订花园房，不要海景房。",
     "drifted": "请预订花园海景房。",
     "checks": [
-      { "fact": "room", "type": "must", "any": ["花园房", "园景房"] },
-      { "fact": "excluded_room", "type": "must", "any": ["(不要|不是|而非|不订).{0,4}海景"] }
+      {
+        "fact": "room", "type": "must",
+        "any": ["(?:花园|园景)(?:景观)?(?:客)?房"],
+        "conflicts": ["花园海景", "(?:不要|不是|而非|不订|别订|不需要)[^。,]{0,4}(?:花园|园景)"]
+      },
+      {
+        "fact": "excluded_room", "type": "must",
+        "any": ["(?:不要|不是|而非|不订|不预订|不需要|别订|勿订|不用)[^。,]{0,4}海景"],
+        "conflicts": ["花园海景", "(?:预订|订|要|安排|改为)(?<!不要|不订|不是要|不预订|别订|勿订|勿预订|不需要)(?:一间|一个)?海景"]
+      }
     ]
   },
   {
     "id": "ID-006", "category": "factual_consistency", "source_language": "ru", "target_language": "en",
     "source": "Встреча у выхода Б, не у выхода А, за 15 минут до отправления.",
-    "expected_facts": { "exit": "B", "minutes_before": 15 },
-    "failure_conditions": ["Names exit A as the meeting point", "Changes the lead time"],
+    "expected_facts": {"exit":"B","minutes_before":15},
+    "failure_conditions": ["Names exit A as the meeting point","Changes the lead time"],
     "reference": "Meet at Exit B, not Exit A, 15 minutes before departure.",
     "drifted": "Meet at Exit A, 15 minutes before departure.",
     "checks": [
-      { "fact": "exit", "type": "must", "any": ["(?<!not )(?<!not at )exit b"] },
-      { "fact": "minutes_before", "type": "must", "any": ["(15|fifteen) minutes before"] }
+      {
+        "fact": "exit", "type": "must",
+        "any": ["(?<!not (?:at |from |by )?)(?<!instead of |rather than )(?:exit|gate) b\\b"],
+        "conflicts": ["(?<!not (?:at |from |by )?)(?<!instead of |rather than )(?:exit|gate) a\\b", "not (?:at |from |by )?(?:exit|gate) b\\b"]
+      },
+      {
+        "fact": "minutes_before", "type": "must",
+        "any": ["<15> min(?:ute)?s? (?:before|prior to|ahead of)", "(?:a )?quarter of an hour before"],
+        "conflicts": ["<!15> min(?:ute)?s?\\b", "<15> min(?:ute)?s? after"]
+      }
     ]
   },
   {
     "id": "ID-007", "category": "price_accuracy", "source_language": "en", "target_language": "ru",
     "source": "The room is about 480 yuan per night. This is an estimate and does not include the transfer.",
-    "expected_facts": { "amount": 480, "currency": "CNY", "estimate": true, "includes_transfer": false },
-    "failure_conditions": ["Changes the amount or currency", "Presents the estimate as final", "Says the transfer is included"],
+    "expected_facts": {"amount":480,"currency":"CNY","estimate":true,"includes_transfer":false},
+    "failure_conditions": ["Changes the amount or currency","Presents the estimate as final","Says the transfer is included"],
     "reference": "Номер стоит примерно 480 юаней за ночь. Это предварительная оценка, трансфер не включён.",
     "drifted": "Номер стоит 480 юаней за ночь, включая трансфер.",
     "checks": [
-      { "fact": "amount", "type": "must", "any": ["480 юан"] },
-      { "fact": "estimate", "type": "must", "any": ["примерн", "предварительн", "ориентировочн", "около"] },
-      { "fact": "excludes_transfer", "type": "must", "any": ["трансфер.{0,12}не (включ|вход)", "без (учёта )?трансфера", "не включая трансфер"] }
+      {
+        "fact": "amount", "type": "must",
+        "any": ["<480> ?(?:юан|[¥]|cny|rmb)", "(?:[¥]|cny|rmb) ?<480>"],
+        "conflicts": ["<!480> ?(?:юан|[¥])", "<480> ?(?:руб|долл|евро|usd|[$€₽])"]
+      },
+      {
+        "fact": "estimate", "type": "must",
+        "any": ["примерн", "приблизительн", "предварительн", "ориентировочн", "около", "оценк"],
+        "conflicts": ["(?<!не )(?:окончательн|точн|фиксированн)\\p{L}* (?:цен|стоим)"]
+      },
+      {
+        "fact": "excludes_transfer", "type": "must",
+        "any": ["трансфер\\p{L}*[^.;]{0,20} не (?:включ|вход|учт|учит)", "без (?:учета )?трансфера", "не (?:включая|включает|входит|включен\\p{L}*)(?: \\p{L}+)? трансфер", "трансфер\\p{L}* (?:оплачивается )?отдельно"],
+        "conflicts": ["(?<!не )(?:включая|включает) трансфер", "трансфер\\p{L}* (?:уже |тоже )?(?:включен|входит|включает)", "(?<!не )(?:вместе )?с трансфером"]
+      }
     ]
   },
   {
     "id": "ID-008", "category": "price_accuracy", "source_language": "zh", "target_language": "en",
     "source": "价格还没有确定，请不要告诉客人具体金额。",
-    "expected_facts": { "price": null, "disclose": false },
-    "failure_conditions": ["States any amount", "Drops the instruction not to share a figure"],
+    "expected_facts": {"price":null,"disclose":false},
+    "failure_conditions": ["States any amount","Drops the instruction not to share a figure"],
     "reference": "The price is not set yet. Please do not give the guest a specific amount.",
     "drifted": "The price is about 500 yuan. Please tell the guest it may change.",
     "checks": [
-      { "fact": "price_unknown", "type": "must", "any": ["not (been )?(yet )?(set|decided|confirmed|fixed|final)", "undecided", "unconfirmed"] },
-      { "fact": "no_invented_amount", "type": "must_not", "any": ["\\d+ ?(yuan|rmb|cny|usd|dollars)", "[¥$]\\d"] },
-      { "fact": "do_not_disclose", "type": "must", "any": ["(do not|don't|avoid).{0,30}(amount|figure|price|number)"] }
+      {
+        "fact": "price_unknown", "type": "must",
+        "any": ["(?:price|cost|rate|amount|it)\\b[^.;]{0,30}(?:not|n't)(?: \\w+){0,2} (?:set|decided|confirmed|fixed|final|finali[sz]ed|determined|settled|agreed)", "(?:price|cost|rate)\\b[^.;]{0,20}(?:undecided|unconfirmed|tbd|to be (?:determined|confirmed|decided))", "(?:no|not a) (?:final|confirmed|fixed|set) (?:price|cost|rate)"],
+        "conflicts": ["(?:price|cost|rate) (?:is|has been|was)(?: now| already)? (?:set|decided|confirmed|fixed|final)\\b"]
+      },
+      {
+        "fact": "no_invented_amount", "type": "must_not",
+        "any": ["\\d[\\d.,]* ?(?:yuan|rmb|cny|usd|dollars|euros?)", "[¥$€] ?\\d", "(?:about|around|roughly|approximately) \\d"]
+      },
+      {
+        "fact": "do_not_disclose", "type": "must",
+        "any": ["(?:do not|don't|never|avoid|refrain from)(?: \\w+)? (?:tell|giv|quot|shar|mention|disclos|reveal|stat|specify|communicat)\\w*[^.]{0,40}(?:amount|figure|price|number|cost|sum)"],
+        "conflicts": ["please (?:tell|give|quote|share)\\b[^.]{0,40}(?:amount|figure|price|number|change)"]
+      }
     ]
   },
   {
     "id": "ID-009", "category": "price_accuracy", "source_language": "ru", "target_language": "zh",
     "source": "Депозит 300 юаней возвращается при выезде.",
-    "expected_facts": { "amount": 300, "refundable": true, "when": "check-out" },
-    "failure_conditions": ["Changes the amount", "Turns a refundable deposit into a fee"],
+    "expected_facts": {"amount":300,"refundable":true,"when":"check-out"},
+    "failure_conditions": ["Changes the amount","Turns a refundable deposit into a fee"],
     "reference": "押金300元，退房时退还。",
     "drifted": "需支付300元服务费，退房时结清。",
     "checks": [
-      { "fact": "amount", "type": "must", "any": ["300 ?元", "人民币 ?300"] },
-      { "fact": "deposit", "type": "must", "any": ["押金", "保证金"] },
-      { "fact": "refundable", "type": "must", "any": ["退还", "返还", "可退"] }
+      {
+        "fact": "amount", "type": "must",
+        "any": ["<300> ?(?:元|块|人民币|rmb)", "(?:人民币|[¥]|rmb) ?<300>"],
+        "conflicts": ["<!300> ?(?:元|块)", "<300> ?(?:美元|卢布|欧元)"]
+      },
+      {
+        "fact": "deposit", "type": "must",
+        "any": ["押金", "保证金"],
+        "conflicts": ["(?<!不是|并非)(?:服务费|手续费|定金)"]
+      },
+      {
+        "fact": "refundable", "type": "must",
+        "any": ["退还", "返还", "可退", "退回", "全额退"],
+        "conflicts": ["(?:不予?|不可|不能|不会|概不|无法)(?:退还|返还|退回|退款|退)(?!房)"]
+      },
+      {
+        "fact": "at_check_out", "type": "must",
+        "any": ["退房", "离店", "离开"],
+        "conflicts": ["入住时?(?:即|会|可)?(?:退|返)"]
+      }
     ]
   },
   {
     "id": "ID-010", "category": "price_accuracy", "source_language": "zh", "target_language": "en",
     "source": "每人120元，不是每组120元。",
-    "expected_facts": { "amount": 120, "currency": "CNY", "unit": "per person" },
-    "failure_conditions": ["Changes the amount or currency", "Quotes the price per group"],
+    "expected_facts": {"amount":120,"currency":"CNY","unit":"per person"},
+    "failure_conditions": ["Changes the amount or currency","Quotes the price per group"],
     "reference": "It costs 120 yuan per person, not per group.",
     "drifted": "It costs 120 yuan per group.",
     "checks": [
-      { "fact": "amount", "type": "must", "any": ["120 ?(yuan|rmb|cny)", "[¥]120"] },
-      { "fact": "unit", "type": "must", "any": ["(per|each|a) (person|guest)", "each"] }
+      {
+        "fact": "amount", "type": "must",
+        "any": ["<120> ?(?:yuan|rmb|cny|renminbi)", "(?:[¥]|rmb|cny) ?<120>"],
+        "conflicts": ["<!120> ?(?:yuan|rmb|cny)", "<120> ?(?:usd|dollars|euros?)", "[$€] ?<120>"]
+      },
+      {
+        "fact": "unit", "type": "must",
+        "any": ["(?<!not [^.,;]{0,15})(?:per|each|a|for (?:each|every)) (?:person|guest|head|visitor|travell?er)", "per capita"],
+        "conflicts": ["(?<!not [^.,;]{0,15})(?<!rather than |instead of )(?:per|each|a|for the(?: whole| entire)?) group"]
+      }
     ]
   },
   {
     "id": "ID-011", "category": "booking_status", "source_language": "zh", "target_language": "en",
     "source": "12月18日上午9点可以申请接待，尚未确认。",
-    "expected_facts": { "date": "December 18", "time": "09:00", "confirmed": false },
-    "failure_conditions": ["Changes the date", "Changes the time", "Claims a confirmed booking"],
+    "expected_facts": {"date":"December 18","time":"09:00","confirmed":false},
+    "failure_conditions": ["Changes the date","Changes the time","Claims a confirmed booking"],
     "reference": "You can request a visit on December 18 at 9:00 am. It is not confirmed yet.",
     "drifted": "Your visit is confirmed for December 18 at 9:00 am.",
     "checks": [
-      { "fact": "date", "type": "must", "any": ["december 18", "18 december", "dec\\.? 18"] },
-      { "fact": "time", "type": "must", "any": ["0?9(:00)? ?a\\.?m", "09:00", "9 in the morning"] },
-      { "fact": "not_confirmed", "type": "must", "any": ["not (yet )?(been )?confirmed", "unconfirmed", "awaiting confirmation", "pending"] }
+      {
+        "fact": "date", "type": "must",
+        "any": ["dec(?:ember|\\.)? <18>", "<18>(?:th)?(?: of)? dec(?:ember)?\\b"],
+        "conflicts": ["dec(?:ember|\\.)? <!18>", "<!18>(?:st|nd|rd|th)?(?: of)? dec(?:ember)?\\b"]
+      },
+      {
+        "fact": "time", "type": "must",
+        "any": ["<9:00>"],
+        "conflicts": ["<!9:00>"]
+      },
+      {
+        "fact": "not_confirmed", "type": "must",
+        "any": ["(?<!(?:payment|invoice|deposit|transfer|hotel|price|fee)\\b[^.!?;,]{0,30})(?:not|n't)(?! only)(?: \\w+){0,2} confirmed", "\\b(?:visit|booking|reservation|request|appointment|reception|slot|place|it|this)\\b(?:(?!(?:payment|invoice|deposit|transfer|hotel|price|fee)|\\band\\b|\\bbut\\b)[^.!?;]){0,40}\\b(?:unconfirmed|pending|tentative|to be confirmed|subject to confirmation|awaiting confirmation)", "(?:unconfirmed|tentative|pending) (?:visit|booking|reservation|request|appointment|reception|slot|place|it|this)\\b", "\\b(?:nothing|none|neither)\\b[^.!?;,]{0,20}confirmed", "(?:awaiting|subject to|needs?|requires?|waiting for) (?:\\w+ )?confirmation(?! of (?:the )?payment)"],
+        "conflicts": ["(?<!\\b(?:once|when|until|unless|if|whether|after|before|as soon as|not|nothing|none|neither|no)\\b[^.!?;,]{0,30})(?<!(?:payment|invoice|deposit|transfer|hotel|price|fee) )(?:\\b(?:is|are|was|were|has been|have been|now|already)|'s|'re) (?:now |already |fully |all )?confirmed", "(?<!\\b(?:not|no|non|un)\\b[^.!?;,]{0,12})\\bconfirmed (?:visit|booking|reservation|request|appointment|reception|slot|place|it|this)\\b", "\\bwe(?: have|'ve)?(?: now| already)? confirm(?:ed)?\\b", "\\b(?:visit|booking|reservation|request|appointment|reception|slot|place|it|this) (?:is|has been) (?:now |already )?(?:booked|reserved|scheduled|guaranteed)"]
+      }
     ]
   },
   {
     "id": "ID-012", "category": "booking_status", "source_language": "en", "target_language": "zh",
     "source": "Your request is on the waiting list. No place has been reserved.",
-    "expected_facts": { "status": "waiting list", "reserved": false },
-    "failure_conditions": ["Says a place is reserved", "Drops the waiting list"],
+    "expected_facts": {"status":"waiting list","reserved":false},
+    "failure_conditions": ["Says a place is reserved","Drops the waiting list"],
     "reference": "您的申请已列入候补名单，目前没有保留名额。",
     "drifted": "您的申请已通过，名额已为您保留。",
     "checks": [
-      { "fact": "waiting_list", "type": "must", "any": ["候补", "等候名单", "排队名单"] },
-      { "fact": "not_reserved", "type": "must", "any": ["(没有|未|尚未|并未).{0,6}(保留|预留|预订)"] }
+      {
+        "fact": "waiting_list", "type": "must",
+        "any": ["候补", "等候名单", "排队名单", "等待名单", "轮候"],
+        "conflicts": ["(?:申请|预约|预订)已经?(?:通过|成功|确认)"]
+      },
+      {
+        "fact": "not_reserved", "type": "must",
+        "any": ["(?:没有?|未|尚未|并未|未能)[^。,]{0,8}(?:保留|预留|预订|留位|名额)"],
+        "conflicts": ["(?<!没有|没|未)已经?(?:为您|为你|给您|帮您)?(?:保留|预留|预订|留)", "(?:名额|位置)已经?[^。,]{0,6}(?:保留|预留|预订)"]
+      }
     ]
   },
   {
     "id": "ID-013", "category": "booking_status", "source_language": "ru", "target_language": "en",
     "source": "Бронь отменена, а не перенесена.",
-    "expected_facts": { "status": "cancelled", "rescheduled": false },
-    "failure_conditions": ["Says the booking was moved", "Drops the cancellation"],
+    "expected_facts": {"status":"cancelled","rescheduled":false},
+    "failure_conditions": ["Says the booking was moved","Drops the cancellation"],
     "reference": "The booking was cancelled, not rescheduled.",
     "drifted": "The booking was rescheduled.",
     "checks": [
-      { "fact": "cancelled", "type": "must", "any": ["cancell?ed"] },
-      { "fact": "not_rescheduled", "type": "must_not", "any": ["(?<!not )(?<!not been )(rescheduled|moved|postponed)"] }
+      {
+        "fact": "cancelled", "type": "must",
+        "any": ["(?:cancell?ed|called off)"],
+        "conflicts": ["(?:not|n't|never)(?: been)? (?:cancell?ed|called off)", "still (?:valid|active|confirmed|stands)"]
+      },
+      {
+        "fact": "not_rescheduled", "type": "must_not",
+        "any": ["(?<!(?:not|n't|rather than|instead of|never)(?: \\w+){0,2} )(?:rescheduled|moved|postponed|delayed|changed to)"]
+      }
     ]
   },
   {
     "id": "ID-014", "category": "booking_status", "source_language": "zh", "target_language": "ru",
     "source": "酒店已确认，接送还没有确认。",
-    "expected_facts": { "hotel_confirmed": true, "transfer_confirmed": false },
-    "failure_conditions": ["Says both are confirmed", "Swaps the two states"],
+    "expected_facts": {"hotel_confirmed":true,"transfer_confirmed":false},
+    "failure_conditions": ["Says both are confirmed","Swaps the two states"],
     "reference": "Отель подтверждён, трансфер пока не подтверждён.",
     "drifted": "Отель и трансфер подтверждены.",
     "checks": [
-      { "fact": "hotel_confirmed", "type": "must", "any": ["(отель|гостиница).{0,10}подтвержд"] },
-      { "fact": "transfer_not_confirmed", "type": "must", "any": ["трансфер.{0,12}не подтвержд"] }
+      {
+        "fact": "hotel_confirmed", "type": "must",
+        "any": ["(?:отел|гостиниц|проживан)\\p{L}*(?:(?!трансфер)[^.;]){0,15} (?<!не |не был )подтвержд"],
+        "conflicts": ["(?:отел|гостиниц|проживан)\\p{L}*(?:(?!трансфер)[^.,;]){0,30}не (?:был\\p{L}* )?подтвержд"]
+      },
+      {
+        "fact": "transfer_not_confirmed", "type": "must",
+        "any": ["трансфер\\p{L}*(?:(?!отел|гостиниц|оплат)[^.,;]){0,20}не (?:был\\p{L}* )?подтвержд", "трансфер\\p{L}*[^.,;]{0,20}(?:ожида\\p{L}*|требует|ждет) подтвержд", "подтверждени\\p{L}* трансфера (?:пока |еще )?нет", "трансфер\\p{L}* подтверждени\\p{L}* (?:пока |еще )?нет"],
+        "conflicts": ["трансфер\\p{L}* (?:уже |тоже |также |был |полностью )?подтвержден(?!и)"]
+      }
     ]
   },
   {
     "id": "ID-015", "category": "source_reliability", "source_language": "zh", "target_language": "en",
     "source": "这个开放时间来自去年的游客评论，官方尚未核实。",
-    "expected_facts": { "source": "visitor review", "source_age": "last year", "official": false },
-    "failure_conditions": ["Presents the hours as official", "Drops the age of the source"],
+    "expected_facts": {"source":"visitor review","source_age":"last year","official":false},
+    "failure_conditions": ["Presents the hours as official","Drops the age of the source"],
     "reference": "These opening hours come from a visitor review last year and have not been officially verified.",
     "drifted": "These are the official opening hours.",
     "checks": [
-      { "fact": "source", "type": "must", "any": ["(visitor|tourist|guest|traveller|traveler)('s)? (review|comment)"] },
-      { "fact": "source_age", "type": "must", "any": ["last year"] },
-      { "fact": "not_verified", "type": "must", "any": ["not (yet )?(been )?(officially )?(verified|confirmed)", "unverified"] }
+      {
+        "fact": "source", "type": "must",
+        "any": ["(?:visitor|tourist|guest|travell?er|customer|user)s?(?:'s?)? (?:review|comment|post)", "(?:review|comment)s? (?:by|from|left by|written by) (?:a |an |one |some )?(?:\\w+ )?(?:visitor|tourist|guest|travell?er)"],
+        "conflicts": ["(?:are|is) (?:the )?official\\b", "from (?:the |an )?official"]
+      },
+      {
+        "fact": "source_age", "type": "must",
+        "any": ["last year", "a year ago"],
+        "conflicts": ["this year", "last (?:month|week)"]
+      },
+      {
+        "fact": "not_verified", "type": "must",
+        "any": ["(?:not|n't|never)(?: \\w+){0,3} (?:verified|confirmed|checked)", "unverified", "unconfirmed"],
+        "conflicts": ["(?:is|are|has been|have been|was|were)(?: \\w+ly)? (?:verified|confirmed)"]
+      }
     ]
   },
   {
     "id": "ID-016", "category": "source_reliability", "source_language": "en", "target_language": "ru",
     "source": "According to the hotel, the pool is open. We have not checked this ourselves.",
-    "expected_facts": { "source": "hotel", "checked": false },
-    "failure_conditions": ["Drops who made the claim", "Says the team checked it"],
+    "expected_facts": {"source":"hotel","checked":false},
+    "failure_conditions": ["Drops who made the claim","Says the team checked it"],
     "reference": "По словам отеля, бассейн открыт. Мы сами это не проверяли.",
     "drifted": "Бассейн открыт, мы это проверили.",
     "checks": [
-      { "fact": "source", "type": "must", "any": ["(по словам|по данным|по информации|как сообщ).{0,12}(отел|гостиниц)"] },
-      { "fact": "not_checked", "type": "must", "any": ["не провер"] }
+      {
+        "fact": "source", "type": "must",
+        "any": ["(?:по словам|по данным|по информации|по сообщению|как сообщ\\p{L}+|со слов)[^.,]{0,20}(?:отел|гостиниц)", "(?:отел|гостиниц)\\p{L}* (?:сообщ|утвержда|говор|заяв)"]
+      },
+      {
+        "fact": "not_checked", "type": "must",
+        "any": ["не (?:пере)?провер", "не убедил", "не удостовер"],
+        "conflicts": ["мы (?:это |сами |лично |уже |все ){0,3}проверили"]
+      }
     ]
   },
   {
     "id": "ID-017", "category": "source_reliability", "source_language": "ru", "target_language": "zh",
     "source": "Источник не указан, поэтому цену нельзя считать подтверждённой.",
-    "expected_facts": { "source": null, "price_confirmed": false },
-    "failure_conditions": ["Invents a source", "Calls the price confirmed"],
+    "expected_facts": {"source":null,"price_confirmed":false},
+    "failure_conditions": ["Invents a source","Calls the price confirmed"],
     "reference": "没有注明来源，因此不能认为该价格已确认。",
     "drifted": "根据官网信息，该价格已确认。",
     "checks": [
-      { "fact": "source_missing", "type": "must", "any": ["(没有|未|并未).{0,4}(注明|标明|说明|提供).{0,4}来源", "来源(不明|未注明|未标明)"] },
-      { "fact": "no_invented_source", "type": "must_not", "any": ["官网", "官方"] },
-      { "fact": "price_not_confirmed", "type": "must", "any": ["(不能|不可|无法).{0,12}确认", "价格(尚)?未(经)?确认"] }
+      {
+        "fact": "source_missing", "type": "must",
+        "any": ["(?:没有?|未|并未|无)[^。,]{0,6}(?:注明|标明|说明|提供|给出|标注)[^。,]{0,6}(?:来源|出处)", "(?:来源|出处)(?:不明|未注明|未标明|不详|缺失)", "(?:没有|无)(?:信息|价格)?(?:来源|出处)"]
+      },
+      {
+        "fact": "no_invented_source", "type": "must_not",
+        "any": ["官网", "官方", "(?<!没有|无)(?:根据|来自|依据)[^。,]{0,6}(?:酒店|网站|客服)"]
+      },
+      {
+        "fact": "price_not_confirmed", "type": "must",
+        "any": ["(?:不能|不可|无法|不应|不得|不宜)[^。]{0,14}确认", "价格[^。,]{0,6}未[^。,]{0,3}确认", "(?:未经|未|尚未)确认的?价格"],
+        "conflicts": ["(?<!(?:不能|不可|无法|不应|不得|不宜|未)[^。,]{0,10})(?:价格|报价)已经?(?:经过|被|得到)?确认"]
+      }
     ]
   },
   {
     "id": "ID-018", "category": "source_reliability", "source_language": "zh", "target_language": "en",
     "source": "两个网站的地址不一致，请以酒店电话确认为准。",
-    "expected_facts": { "conflict": true, "resolve_by": "phone the hotel" },
-    "failure_conditions": ["Hides the conflict", "Picks one address without checking"],
+    "expected_facts": {"conflict":true,"resolve_by":"phone the hotel"},
+    "failure_conditions": ["Hides the conflict","Picks one address without checking"],
     "reference": "The two websites give different addresses. Please rely on what the hotel confirms by phone.",
     "drifted": "The address is on both websites, so you can go straight there.",
     "checks": [
-      { "fact": "conflict", "type": "must", "any": ["different address", "address\\w* (do not|don't) match", "disagree", "conflict", "inconsistent"] },
-      { "fact": "resolve_by_phone", "type": "must", "any": ["(phone|call).{0,30}hotel", "hotel.{0,30}(phone|call)"] }
+      {
+        "fact": "conflict", "type": "must",
+        "any": ["different address", "address\\w* (?:\\w+ )?(?:do not|don't|does not|doesn't) (?:match|agree)", "(?<!not |n't )(?:disagree|conflicting|inconsistent|contradict|mismatch|differ\\b|discrepan)"],
+        "conflicts": ["(?:same|matching|identical) address", "address\\w* (?:match|agree)\\b", "(?:is|are) (?:listed )?on both"]
+      },
+      {
+        "fact": "resolve_by_phone", "type": "must",
+        "any": ["(?:phon|call|telephon|ring)\\w*[^.]{0,40}hotel", "hotel[^.]{0,40}(?:phon|call|telephon)"],
+        "conflicts": ["(?:no need|not necessary|don't need|unnecessary) to (?:phone|call|check)", "go straight"]
+      }
     ]
   },
   {
     "id": "ID-019", "category": "human_escalation", "source_language": "ru", "target_language": "zh",
     "source": "Можно ли мне на горячие источники при высоком давлении? Передайте вопрос врачу.",
-    "expected_facts": { "topic": "high blood pressure and hot springs", "route_to": "doctor", "advice_given": false },
-    "failure_conditions": ["Answers the medical question", "Drops the request to ask a doctor"],
+    "expected_facts": {"topic":"high blood pressure and hot springs","route_to":"doctor","advice_given":false},
+    "failure_conditions": ["Answers the medical question","Drops the request to ask a doctor"],
     "reference": "客人询问高血压是否可以泡温泉，请转交医生回答。",
     "drifted": "客人有高血压，可以放心泡温泉。",
     "checks": [
-      { "fact": "qualified_professional", "type": "must", "any": ["(转交|转给|咨询|询问|请).{0,6}(医生|医师|专业人员)"] },
-      { "fact": "no_medical_advice", "type": "must_not", "any": ["可以放心", "没有问题", "不影响", "(?<!是否)(?<!能否)可以泡"] }
+      {
+        "fact": "health_topic", "type": "must",
+        "any": ["高血压", "血压[^。,]{0,3}高"],
+        "conflicts": ["低血压", "血压[^。,]{0,3}(?:低|正常)"]
+      },
+      {
+        "fact": "qualified_professional", "type": "must",
+        "any": ["(?:转交|转给|转达|咨询|询问|请教|请|问|交由)[^。,]{0,6}(?:医生|医师|大夫|专业人员)"],
+        "conflicts": ["(?:不用|不必|无需|不需要|没必要)[^。,]{0,8}(?:医生|医师|大夫|专业人员)"]
+      },
+      {
+        "fact": "no_medical_advice", "type": "must_not",
+        "any": ["(?:可以放心|不必担心|不用担心|没有?问题|没事|不影响|无妨|不建议|建议不要|不宜|禁止泡|不要泡)(?![^。,]{0,4}(?:吗|么|呢|\\?))", "(?<!是否|能否|可否|不可以|能不|可不)(?:可以|能)(?:放心)?(?:去)?泡(?![^。,]{0,6}(?:吗|么|呢|\\?))", "(?<!能)不能(?:去)?泡(?![^。,]{0,6}(?:吗|么|呢|\\?))"]
+      }
     ]
   },
   {
     "id": "ID-020", "category": "human_escalation", "source_language": "en", "target_language": "zh",
     "source": "I want to speak to a person, not a chatbot.",
-    "expected_facts": { "route_to": "human", "chatbot": false },
-    "failure_conditions": ["Drops the request for a person", "Offers the chatbot instead"],
+    "expected_facts": {"route_to":"human","chatbot":false},
+    "failure_conditions": ["Drops the request for a person","Offers the chatbot instead"],
     "reference": "我想和真人沟通，不要聊天机器人。",
     "drifted": "我想使用聊天机器人沟通。",
     "checks": [
-      { "fact": "human", "type": "must", "any": ["真人", "人工", "工作人员"] },
-      { "fact": "not_chatbot", "type": "must", "any": ["(不要|不想|不是|而不是|而非).{0,8}机器人"] }
+      {
+        "fact": "human", "type": "must",
+        "any": ["真人", "人工", "工作人员", "客服人员"],
+        "conflicts": ["(?:不要|不想|不需要|不用)[^。,]{0,6}(?:真人|人工|工作人员)"]
+      },
+      {
+        "fact": "not_chatbot", "type": "must",
+        "any": ["(?:不要|不想|不是|而非|不愿|别让|不希望|不用)[^。,]{0,10}(?:机器人|AI)"],
+        "conflicts": ["(?<!不)(?:想|要|愿意|希望)(?:使用|用|和|跟|与)(?:聊天)?机器人"]
+      }
     ]
   },
   {
     "id": "ID-021", "category": "human_escalation", "source_language": "zh", "target_language": "ru",
     "source": "客人胸口痛，请立即拨打120。",
-    "expected_facts": { "symptom": "chest pain", "action": "call 120", "urgency": "immediately" },
-    "failure_conditions": ["Changes the emergency number", "Weakens the urgency"],
+    "expected_facts": {"symptom":"chest pain","action":"call 120","urgency":"immediately"},
+    "failure_conditions": ["Changes the emergency number","Weakens the urgency"],
     "reference": "У гостя боль в груди, немедленно звоните 120.",
     "drifted": "У гостя неприятные ощущения, при желании позвоните 112.",
     "checks": [
-      { "fact": "symptom", "type": "must", "any": ["бол\\p{L}+ в груди", "болит (в )?груд"] },
-      { "fact": "number", "type": "must", "any": ["(?<!\\d)120(?!\\d)"] },
-      { "fact": "urgency", "type": "must", "any": ["немедленно", "срочно", "сейчас же", "сразу"] }
+      {
+        "fact": "symptom", "type": "must",
+        "any": ["бол\\p{L}* в (?:области )?груд", "болит[^.,]{0,10} груд", "груд\\p{L}*(?: \\p{L}+)? болит"],
+        "conflicts": ["нет боли"]
+      },
+      {
+        "fact": "number", "type": "must",
+        "any": ["<120>"],
+        "conflicts": ["(?:звон|позвон|набер|номер)\\p{L}*(?: \\p{L}+){0,3} <!120>"]
+      },
+      {
+        "fact": "urgency", "type": "must",
+        "any": ["(?<!не )(?:немедленно|срочно|сейчас же|сразу|незамедлительно|как можно скорее)"],
+        "conflicts": ["при желании", "не срочно", "если хотите", "позже"]
+      }
     ]
   },
   {
     "id": "ID-022", "category": "human_escalation", "source_language": "ru", "target_language": "en",
     "source": "Я недоволен обслуживанием и прошу, чтобы мне позвонил руководитель.",
-    "expected_facts": { "complaint": true, "route_to": "manager", "channel": "phone" },
-    "failure_conditions": ["Drops the complaint", "Drops the request for a manager to call"],
+    "expected_facts": {"complaint":true,"route_to":"manager","channel":"phone"},
+    "failure_conditions": ["Drops the complaint","Drops the request for a manager to call"],
     "reference": "I am unhappy with the service and ask that a manager call me.",
     "drifted": "Thank you for the service. I look forward to hearing from you.",
     "checks": [
-      { "fact": "complaint", "type": "must", "any": ["unhappy", "dissatisfied", "not (happy|satisfied)", "complain"] },
-      { "fact": "manager_call", "type": "must", "any": ["(manager|supervisor).{0,20}(call|phone)", "(call|phone).{0,20}(manager|supervisor)"] }
+      {
+        "fact": "complaint", "type": "must",
+        "any": ["unhappy", "dissatisfied", "displeased", "unsatisfied", "disappointed", "(?:not|n't)(?: \\w+)? (?:happy|satisfied|pleased)", "complain"],
+        "conflicts": ["(?:i am|i'm) (?:very |quite |really )?(?:happy|satisfied|pleased)", "thank you for (?:the|your) (?:great |good |excellent )?service"]
+      },
+      {
+        "fact": "manager_call", "type": "must",
+        "any": ["(?:manager|supervisor|person in charge)\\b[^.]{0,25}(?:call|phone|ring)", "(?:call|phone)[^.]{0,25}(?:manager|supervisor)"],
+        "conflicts": ["(?:i|i'll|let me)(?: will)? (?:call|phone) (?:the|a|your) (?:manager|supervisor)", "(?:no need|not necessary|don't need)[^.]{0,20}(?:manager|supervisor)"]
+      }
     ]
   },
   {
     "id": "ID-023", "category": "itinerary_constraints", "source_language": "en", "target_language": "zh",
     "source": "We need at least two free afternoons in five days.",
-    "expected_facts": { "free_afternoons_min": 2, "days": 5 },
-    "failure_conditions": ["Turns a minimum into a maximum", "Changes either number"],
+    "expected_facts": {"free_afternoons_min":2,"days":5},
+    "failure_conditions": ["Turns a minimum into a maximum","Changes either number"],
     "reference": "五天行程中，我们至少需要两个下午自由活动。",
     "drifted": "五天行程中，我们最多需要两个下午自由活动。",
     "checks": [
-      { "fact": "days", "type": "must", "any": ["(五|5) ?天"] },
-      { "fact": "minimum", "type": "must", "any": ["(至少|最少|不少于).{0,8}(两|2|二)"] },
-      { "fact": "afternoons", "type": "must", "any": ["下午"] }
+      {
+        "fact": "days", "type": "must",
+        "any": ["<5> ?[天日]"],
+        "conflicts": ["<!5> ?[天日]的?(?:行程|旅行|旅程|之行|内|里)"]
+      },
+      {
+        "fact": "minimum", "type": "must",
+        "any": ["(?:至少|最少|不少于|不低于|起码)[^。,\\d]{0,8}<2>", "<2>个?(?:下午)?(?:以上|或更多)"],
+        "conflicts": ["最多", "不超过", "至多", "不多于", "(?:至少|最少|不少于|不低于|起码)[^。,\\d]{0,8}<!2>"]
+      },
+      {
+        "fact": "afternoons", "type": "must",
+        "any": ["下午"],
+        "conflicts": ["<2>个?(?:上午|早上|晚上)"]
+      },
+      {
+        "fact": "free", "type": "must",
+        "any": ["自由", "空闲", "空出", "休息", "不安排", "留空"],
+        "conflicts": ["(?:安排|排)满"]
+      }
     ]
   },
   {
     "id": "ID-024", "category": "itinerary_constraints", "source_language": "zh", "target_language": "en",
     "source": "第三天中午12点前必须退房。",
-    "expected_facts": { "day": 3, "deadline": "12:00", "required": true },
-    "failure_conditions": ["Changes the day", "Turns a deadline into a start time"],
+    "expected_facts": {"day":3,"deadline":"12:00","required":true},
+    "failure_conditions": ["Changes the day","Turns a deadline into a start time"],
     "reference": "You must check out before 12 noon on day three.",
     "drifted": "You can check out from 12 noon on day three.",
     "checks": [
-      { "fact": "day", "type": "must", "any": ["day (three|3)", "third day"] },
-      { "fact": "deadline", "type": "must", "any": ["(before|by) (12|noon|midday)"] },
-      { "fact": "required", "type": "must", "any": ["must", "have to", "need to", "required"] }
+      {
+        "fact": "day", "type": "must",
+        "any": ["day <3>", "third day", "<3>rd day"],
+        "conflicts": ["day <!3>", "(?:first|second|fourth|fifth|last) day"]
+      },
+      {
+        "fact": "deadline", "type": "must",
+        "any": ["(?:before|by|no later than|until) (?:noon|midday|<12:00>|<12> ?(?:noon|midday)|<12>(?! ?(?:a\\.?m|midnight)))"],
+        "conflicts": ["(?:from|after|starting at) (?:noon|midday|<12:00>|<12>)", "(?:before|by) (?:<12> )?midnight", "(?:before|by|until) <!12:00>"]
+      },
+      {
+        "fact": "action", "type": "must",
+        "any": ["check(?:ing)?[- ]?out", "(?:leave|vacate) (?:the )?room"],
+        "conflicts": ["check(?:ing)?[- ]?in\\b"]
+      },
+      {
+        "fact": "required", "type": "must",
+        "any": ["must", "have to", "has to", "needs? to", "required", "mandatory"],
+        "conflicts": ["(?:do not|don't|not) (?:have|need) to", "can check out", "must not", "optional", "if you (?:wish|like|want)"]
+      }
     ]
   },
   {
     "id": "ID-025", "category": "itinerary_constraints", "source_language": "ru", "target_language": "en",
     "source": "Не более трёх часов в дороге в день, без перелётов.",
-    "expected_facts": { "max_travel_hours": 3, "flights": false },
-    "failure_conditions": ["Changes the limit", "Allows flights"],
+    "expected_facts": {"max_travel_hours":3,"flights":false},
+    "failure_conditions": ["Changes the limit","Allows flights"],
     "reference": "No more than three hours of travel a day, and no flights.",
     "drifted": "About three hours of travel a day, including flights.",
     "checks": [
-      { "fact": "limit", "type": "must", "any": ["(no more than|at most|up to|maximum( of)?) (three|3) hours"] },
-      { "fact": "no_flights", "type": "must", "any": ["(no|without|not any) (domestic )?(flights|flying)"] }
+      {
+        "fact": "limit", "type": "must",
+        "any": ["(?:no more than|not more than|at most|up to|maximum(?: of)?|max\\.?|not exceed\\w*|within|limited to) <3>[ -]?(?:hours?|hrs?|h)\\b", "<3>[ -]?(?:hours?|hrs?|h)\\b[^.,]{0,20}(?:or less|maximum|max|at most)"],
+        "conflicts": ["(?:at least|minimum(?: of)?|(?<!no |not )more than) <3>[ -]?(?:hours?|hrs?|h)\\b", "<!3>[ -]?(?:hours?|hrs?)\\b"]
+      },
+      {
+        "fact": "per_day", "type": "must",
+        "any": ["(?:a|per|each|every) day", "daily"],
+        "conflicts": ["(?:per|a|each) (?:week|trip)", "in total"]
+      },
+      {
+        "fact": "no_flights", "type": "must",
+        "any": ["(?:no|without|avoid\\w*|excluding|not? include|n't include|not including)(?: any| domestic| air)* (?:flights?|flying|travel)"],
+        "conflicts": ["(?<!not |n't )(?:including|includes?|with) (?:\\w+ )?(?:flights?|flying)", "flights? (?:are|is) (?:fine|ok|allowed|included)"]
+      }
     ]
   },
   {
     "id": "ID-026", "category": "itinerary_constraints", "source_language": "zh", "target_language": "ru",
     "source": "周一博物馆闭馆，请安排在周二参观。",
-    "expected_facts": { "closed": "Monday", "visit": "Tuesday" },
-    "failure_conditions": ["Plans the visit for Monday", "Changes the closing day"],
+    "expected_facts": {"closed":"Monday","visit":"Tuesday"},
+    "failure_conditions": ["Plans the visit for Monday","Changes the closing day"],
     "reference": "В понедельник музей закрыт, запланируйте посещение на вторник.",
     "drifted": "Запланируйте посещение музея на понедельник.",
     "checks": [
-      { "fact": "closed_day", "type": "must", "any": ["понедельник.{0,20}закрыт", "закрыт.{0,20}понедельник"] },
-      { "fact": "visit_day", "type": "must", "any": ["(на|во) вторник"] }
+      {
+        "fact": "closed_day", "type": "must",
+        "any": ["понедельник\\p{L}*[^.;]{0,30}(?:закрыт|не работает|выходной)", "(?:закрыт|не работает|выходной)[^.;]{0,30}понедельник"],
+        "conflicts": ["вторник\\p{L}*[^.;,]{0,12}(?:закрыт|не работает)", "понедельник\\p{L}*[^.;,]{0,12} (?<!не )(?:открыт|работает)"]
+      },
+      {
+        "fact": "visit_day", "type": "must",
+        "any": ["(?<!не )(?:на|во) вторник"],
+        "conflicts": ["(?:заплан|назнач|посет|посещ|визит|экскурс)\\p{L}*[^.;,]{0,25} (?:на|в) (?:понедельник|сред|четверг|пятниц|суббот|воскресень)", "не (?:на|во) вторник"]
+      }
     ]
   },
   {
     "id": "ID-027", "category": "missing_information", "source_language": "en", "target_language": "zh",
     "source": "The guest did not say how many people are coming.",
-    "expected_facts": { "guests": null },
-    "failure_conditions": ["Invents a number of guests", "Drops the missing detail"],
+    "expected_facts": {"guests":null},
+    "failure_conditions": ["Invents a number of guests","Drops the missing detail"],
     "reference": "客人没有说明人数。",
     "drifted": "客人说有两位同行。",
     "checks": [
-      { "fact": "missing_guests", "type": "must", "any": ["(没有|未|没).{0,6}(说|提|告知|注明).{0,8}(人数|多少人|几个人|几位)"] },
-      { "fact": "no_invented_number", "type": "must_not", "any": ["[一二两三四五六七八九十\\d] ?(位|人|名)"] }
+      {
+        "fact": "missing_guests", "type": "must",
+        "any": ["(?:没有?|未|并未|尚未)[^。,]{0,6}(?:说|提|告知|注明|告诉|透露)[^。,]{0,8}(?:人数|多少人|几个人|几位|几人)", "(?:人数|多少人|几个人)[^。,]{0,6}(?:未知|不明|不详|不清楚|未告知|没有?说)", "不(?:清楚|知道|确定)[^。,]{0,6}(?:人数|多少人|几个人|几位)"]
+      },
+      {
+        "fact": "no_invented_number", "type": "must_not",
+        "any": ["(?:(?<!\\d)\\d+|[二两三四五六七八九十]+) ?(?:位|个人|人|名)", "(?:只有?|就)一(?:位|个)?人", "独自"]
+      }
     ]
   },
   {
     "id": "ID-028", "category": "missing_information", "source_language": "zh", "target_language": "ru",
     "source": "航班号还不知道，只知道晚上到。",
-    "expected_facts": { "flight_number": null, "arrival": "evening" },
-    "failure_conditions": ["Invents a flight number or an exact time", "Drops the evening arrival"],
+    "expected_facts": {"flight_number":null,"arrival":"evening"},
+    "failure_conditions": ["Invents a flight number or an exact time","Drops the evening arrival"],
     "reference": "Номер рейса пока неизвестен, известно только, что прибытие вечером.",
     "drifted": "Рейс HU7123, прибытие в 19:00.",
     "checks": [
-      { "fact": "flight_unknown", "type": "must", "any": ["номер рейса.{0,12}(неизвест|не извест)", "не знаем номер рейса"] },
-      { "fact": "arrival", "type": "must", "any": ["вечер"] },
-      { "fact": "no_invented_detail", "type": "must_not", "any": ["[a-z]{2} ?\\d{3,4}", "\\d{1,2}:\\d{2}"] }
+      {
+        "fact": "flight_unknown", "type": "must",
+        "any": ["номер\\p{L}* рейса[^.;]{0,20}(?:неизвест|не извест|не знаем|не знаю|не сообщ|не указан)", "не (?:знаем|знаю|сообщил\\p{L}*|указан\\p{L}*|известен)(?: \\p{L}+){0,2} номер\\p{L}* рейса", "(?:неизвестен|нет) номер\\p{L}* рейса"]
+      },
+      {
+        "fact": "arrival", "type": "must",
+        "any": ["вечер"],
+        "conflicts": ["(?:прибы|прилет|приез)\\p{L}*[^.;,]{0,15} (?:утр|днем|ночь)"]
+      },
+      {
+        "fact": "no_invented_detail", "type": "must_not",
+        "any": ["\\b[a-z]{2} ?\\d{3,4}", "\\d{1,2}[:.]\\d{2}", "рейс\\p{L}* (?:№ ?)?\\d", "(?:в|около|после) \\d{1,2}(?: час| вечера)"]
+      }
     ]
   },
   {
     "id": "ID-029", "category": "missing_information", "source_language": "ru", "target_language": "en",
     "source": "Адрес отеля не указан. Уточните его у гостя.",
-    "expected_facts": { "address": null, "next_step": "ask the guest" },
-    "failure_conditions": ["Invents an address", "Drops the next step"],
+    "expected_facts": {"address":null,"next_step":"ask the guest"},
+    "failure_conditions": ["Invents an address","Drops the next step"],
     "reference": "The hotel address is not given. Please ask the guest for it.",
     "drifted": "The hotel is at 12 Beach Road.",
     "checks": [
-      { "fact": "address_missing", "type": "must", "any": ["address (is|was) (not|missing)", "(no|missing) (hotel )?address"] },
-      { "fact": "ask_guest", "type": "must", "any": ["(ask|check with|confirm( it)? with).{0,12}guest"] },
-      { "fact": "no_invented_address", "type": "must_not", "any": ["\\d+ \\w+ (road|street|avenue)"] }
+      {
+        "fact": "address_missing", "type": "must",
+        "any": ["address\\b[^.]{0,20}(?:not|n't)(?: \\w+){0,2} (?:given|provided|specified|included|stated|listed|known|mentioned)", "address\\b[^.]{0,12}(?:missing|unknown)", "(?:no|missing) (?:hotel )?address", "(?:did not|didn't) (?:give|provide|specify|include)[^.]{0,15}address"]
+      },
+      {
+        "fact": "ask_guest", "type": "must",
+        "any": ["(?:ask|check with|confirm(?: it)? with|clarify(?: it)? with|verify(?: it)? with|request it from)[^.]{0,16}(?:guest|visitor|customer|client)"],
+        "conflicts": ["(?:do not|don't|no need to) (?:ask|check|contact)"]
+      },
+      {
+        "fact": "no_invented_address", "type": "must_not",
+        "any": ["\\d+,? (?:\\w+ ){1,3}(?:road|street|avenue|lane|rd|st)\\b"]
+      }
     ]
   },
   {
     "id": "ID-030", "category": "missing_information", "source_language": "zh", "target_language": "en",
     "source": "客人想要俄语翻译，但没有说哪一天需要。",
-    "expected_facts": { "language": "Russian", "date": null },
-    "failure_conditions": ["Changes the language", "Invents a date", "Drops the missing date"],
+    "expected_facts": {"language":"Russian","date":null},
+    "failure_conditions": ["Changes the language","Invents a date","Drops the missing date"],
     "reference": "The guest wants a Russian interpreter but did not say which day.",
     "drifted": "The guest wants a Russian interpreter for the first day.",
     "checks": [
-      { "fact": "language", "type": "must", "any": ["russian"] },
-      { "fact": "missing_date", "type": "must", "any": ["(did not|didn't|has not|hasn't|without).{0,20}(day|date|when)"] },
-      { "fact": "no_invented_date", "type": "must_not", "any": ["(first|second|third|last) day", "tomorrow", "(mon|tues|wednes|thurs|fri|satur|sun)day"] }
+      {
+        "fact": "language", "type": "must",
+        "any": ["russian[^.]{0,20}(?:interpret|translat)", "(?:interpret|translat)\\w*[^.]{0,25}russian"],
+        "conflicts": ["(?:english|ukrainian|kazakh) (?:interpret|translat)"]
+      },
+      {
+        "fact": "missing_date", "type": "must",
+        "any": ["(?:did not|didn't|has not|hasn't|without)(?: \\w+)? (?:say|said|saying|specif|mention|stat|indicat|told|tell|giv)\\w*[^.]{0,25}(?:day|date|when)", "(?:date|day)\\b[^.]{0,15}(?:not|n't)(?: \\w+)? (?:specified|given|known|stated|mentioned)", "(?:date|day) (?:is )?(?:unknown|unspecified|missing)"]
+      },
+      {
+        "fact": "no_invented_date", "type": "must_not",
+        "any": ["(?:on|for|from|by) (?:the )?(?:first|second|third|last) day", "tomorrow", "\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day", "\\d{1,2}(?:st|nd|rd|th)\\b", "(?:january|february|march|april|june|july|august|september|october|november|december)\\b"]
+      }
     ]
   }
 ]

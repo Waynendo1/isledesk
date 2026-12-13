@@ -100,8 +100,10 @@ export interface Intent {
 export interface FactCheck {
   fact: string;
   type: 'must' | 'must_not';
-  /** Case-insensitive regular expressions; any match counts. */
+  /** Patterns in the syntax of compile() in utils/factCheck.ts; any match counts. */
   any: string[];
+  /** Wordings that contradict the fact. They outweigh any accepted wording. */
+  conflicts?: string[];
 }
 
 export interface EvaluationCase {
@@ -119,12 +121,17 @@ export interface EvaluationCase {
   checks: FactCheck[];
 }
 
+export type FactStatus = 'kept' | 'changed' | 'unclear';
+
 export interface FactResult {
   fact: string;
-  passed: boolean;
+  status: FactStatus;
 }
 
 export interface TranslationReview {
+  /** True only when every fact was recognised as kept. */
   passed: boolean;
+  /** "unclear" means a person has to read the text. */
+  verdict: FactStatus;
   results: FactResult[];
 }

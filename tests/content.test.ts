@@ -4,6 +4,7 @@ import { messages } from '../src/locales';
 import { CATEGORIES, LANGS, type TripRequest } from '../src/types';
 import { buildHandoff } from '../src/utils/handoff';
 import { generateItinerary } from '../src/utils/itinerary';
+import { classifyIntent } from '../src/utils/triage';
 
 function leaves(value: unknown, path = ''): [string, string][] {
   if (typeof value === 'string') return [[path, value]];
@@ -34,6 +35,19 @@ describe('locales', () => {
     for (const [key, text] of leaves(messages.en)) {
       expect(text, key).not.toMatch(/\p{Script=Han}|\p{Script=Cyrillic}/u);
     }
+  });
+});
+
+describe('example questions', () => {
+  it.each(LANGS)('%s examples cover every topic and one emergency', (lang) => {
+    const results = messages[lang].ask.examples.map((q) => classifyIntent(q));
+    expect(results.map((r) => (r.urgent ? 'urgent' : r.category))).toEqual([
+      'transportation', 'accommodation', 'translation', 'itinerary', 'medical', 'human', 'urgent',
+    ]);
+  });
+
+  it.each(LANGS)('%s always shows the three emergency numbers', (lang) => {
+    for (const number of ['120', '110', '119']) expect(messages[lang].ask.emergency).toContain(number);
   });
 });
 

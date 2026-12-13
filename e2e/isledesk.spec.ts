@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import misses from '../evaluations/emergency-misses.json' with { type: 'json' };
 import { messages } from '../src/locales';
 import { DAYS, LANGS, type Lang } from '../src/types';
 
@@ -10,6 +11,13 @@ const OWN_NAMES = { zh: '中文', en: 'English', ru: 'Русский' };
 async function open(page: Page, lang: Lang) {
   await page.goto(`./?lang=${lang}`);
   await expect(page.locator('.days')).toBeVisible();
+}
+/** Opens the free-text demo and submits a question. */
+async function ask(page: Page, lang: Lang, question: string) {
+  if (!(await page.locator('#question').isVisible())) await page.locator('#ask summary').click();
+  await page.locator('#question').fill(question);
+  await page.getByRole('button', { name: messages[lang].ask.submit }).click();
+  await expect(page.locator('.ask-result [data-category]')).toBeVisible();
 }
 const switchTo = (page: Page, lang: Lang) => page.getByRole('button', { name: OWN_NAMES[lang], exact: true }).click();
 
@@ -73,14 +81,61 @@ test('T010 medical questions go to a qualified professional', async ({ page }) =
   const questions = { zh: '我有高血压，能泡温泉吗？', en: 'Can I use a hot spring with a heart condition?', ru: 'Можно массаж, если болит спина?' };
   for (const lang of LANGS) {
     await open(page, lang);
-    await page.locator('#question').fill(questions[lang]);
-    await page.getByRole('button', { name: messages[lang].ask.submit }).click();
+    await ask(page, lang, questions[lang]);
     await expect(page.locator('.ask-result [data-category]')).toHaveAttribute('data-category', 'medical');
     await expect(page.locator('.ask-result')).toContainText(messages[lang].intents.medical.next);
   }
-  await page.locator('#question').fill('Боль в груди, не могу дышать');
-  await page.getByRole('button', { name: messages.ru.ask.submit }).click();
-  await expect(page.locator('.urgent')).toContainText('120');
+});
+
+test('P1-01 reported emergencies show only the emergency message', async ({ page }) => {
+  const reported = {
+    zh: ['酒店有人没呼吸了', '我需要救护车'],
+    en: ['My dad is not breathing at the hotel'],
+    ru: ['Он не дышит в отеле', 'Мне нужна скорая'],
+  };
+  for (const lang of LANGS) {
+    await open(page, lang);
+    for (const question of reported[lang]) {
+      await ask(page, lang, question);
+      const result = page.locator('.ask-result');
+      await expect(result.locator('[data-category]'), question).toHaveAttribute('data-category', 'urgent');
+      await expect(result).toContainText('120');
+      for (const { next } of Object.values(messages[lang].intents)) await expect(result).not.toContainText(next);
+    }
+  }
+});
+
+test('P1-01 emergency numbers stay visible even when an emergency is not recognised', async ({ page }) => {
+  // Known misses, kept in the repository as evidence.
+  for (const lang of LANGS) {
+    await open(page, lang);
+    await expect(page.locator('.emergency')).toBeVisible();
+    for (const question of misses.messages[lang].slice(0, 4)) {
+      await ask(page, lang, question);
+      await expect(page.locator('.emergency')).toContainText('120');
+      await expect(page.locator('.ask-result'), question).toContainText('120');
+    }
+  }
+});
+
+test('a question without a recognised topic gets no everyday advice', async ({ page }) => {
+  await open(page, 'en');
+  await ask(page, 'en', 'Hello there');
+  await expect(page.locator('.ask-result')).toContainText(messages.en.ask.noMatch);
+  await expect(page.locator('.ask-result h3')).toHaveCount(0);
+});
+
+test('example questions work and follow the page language', async ({ page }) => {
+  await open(page, 'en');
+  const buttons = page.locator('.examples button');
+  await expect(buttons).toHaveCount(7);
+  const expected = ['transportation', 'accommodation', 'translation', 'itinerary', 'medical', 'human', 'urgent'];
+  for (const [i, category] of expected.entries()) {
+    await buttons.nth(i).click();
+    await expect(page.locator('.ask-result [data-category]')).toHaveAttribute('data-category', category);
+  }
+  await switchTo(page, 'ru');
+  await expect(page.locator('.ask-result h3')).toHaveText(messages.ru.ask.urgentTitle);
 });
 
 test('T011 no unconfirmed price is shown as a price', async ({ page }) => {
@@ -118,10 +173,32 @@ test('T013 the brief can be copied and downloaded', async ({ page, context }) =>
 
 test('the brief never contains text typed into the question box', async ({ page }) => {
   await open(page, 'en');
-  await page.locator('#question').fill('My private note: diabetes');
-  await page.getByRole('button', { name: messages.en.ask.submit }).click();
-  await expect(page.locator('.ask-result [data-category]')).toBeVisible();
+  await ask(page, 'en', 'My private note: diabetes');
   await expect(page.locator('.handoff pre')).not.toContainText('diabetes');
+});
+
+test('on a phone the answer to an example scrolls into view', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const lang of LANGS) {
+    await open(page, lang);
+    await page.locator('.examples button').first().click();
+    await expect(page.locator('.ask-result h3')).toBeInViewport();
+    expect(await layoutProblems(page), lang).toEqual([]);
+    await page.locator('.examples button').last().click();
+    await expect(page.locator('.urgent h3')).toBeInViewport();
+    expect(await layoutProblems(page), lang).toEqual([]);
+  }
+});
+
+test('switching language does not pull the page back to an earlier answer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'en');
+  await page.locator('.examples button').first().click();
+  await expect(page.locator('.ask-result h3')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await switchTo(page, 'zh');
+  await expect(page.locator('.ask-result h3')).toHaveText(messages.zh.intents.transportation.label);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 test('T014 and T016 no overflow or clipped text on small screens', async ({ page }) => {
@@ -175,8 +252,7 @@ test('T017 and T018 no console errors, failed requests or outside requests under
 
 test('T020 only the language setting is stored', async ({ page, context }) => {
   await open(page, 'en');
-  await page.locator('#question').fill('I have a fever');
-  await page.getByRole('button', { name: messages.en.ask.submit }).click();
+  await ask(page, 'en', 'I have a fever');
   await switchTo(page, 'ru');
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'isledesk.language': 'ru' });
   expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
@@ -191,8 +267,7 @@ test('T021 core features work with the network off', async ({ page, context }) =
   await expect(page.locator('.day')).toHaveCount(5);
   await switchTo(page, 'zh');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(messages.zh.hero.title);
-  await page.locator('#question').fill('机场接机');
-  await page.getByRole('button', { name: messages.zh.ask.submit }).click();
+  await ask(page, 'zh', '机场接机');
   await expect(page.locator('.ask-result [data-category]')).toHaveAttribute('data-category', 'transportation');
 });
 
@@ -222,6 +297,11 @@ test('category filter and map work, also by keyboard', async ({ page }) => {
 for (const lang of LANGS) {
   test(`accessibility: no WCAG A or AA violations found by axe (${lang})`, async ({ page }) => {
     await open(page, lang);
+    // Include the open form, an ordinary suggestion and the emergency message.
+    await ask(page, lang, messages[lang].ask.examples[0]);
+    const ordinary = await new AxeBuilder({ page }).include('#ask').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(ordinary.violations.map((v) => v.id)).toEqual([]);
+    await ask(page, lang, messages[lang].ask.examples[6]);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
   });
