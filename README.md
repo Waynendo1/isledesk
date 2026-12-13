@@ -72,7 +72,7 @@ Plans are stored as IDs and worded only when shown, so a language switch cannot 
 - The contact section only demonstrates fixed examples. The keyword rules behind it recognised none of [30 emergency messages](evaluations/emergency-misses.json) in a blind test, so the public page accepts no typed questions. Never rely on this page in an emergency.
 - The fact check cannot see a fee or promise that a translation adds. In one review, 15 of 20 texts with mostly invented conditions raised no flag.
 - Bookings, payments, accounts and live staff do not exist in this version.
-- The Russian text has not been reviewed by a second native or professional reader.
+- The Russian text has not been reviewed by a native speaker or a professional translator.
 
 ## Responsible design
 
