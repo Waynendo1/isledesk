@@ -1,0 +1,66 @@
+import type { Category, Lang, Localized, Region, ServiceResource } from '../types';
+
+/**
+ * Every listing is invented. Price, source and verification date stay null
+ * until a real listing has been checked by a person.
+ */
+const sample = (
+  number: number,
+  category: Category,
+  region: Region,
+  supportedLanguages: Lang[],
+  name: Localized,
+  description: Localized,
+): ServiceResource => ({
+  id: `demo-service-${String(number).padStart(3, '0')}`,
+  category,
+  region,
+  name,
+  description,
+  supportedLanguages,
+  price: null,
+  bookingStatus: 'unconfirmed',
+  verificationStatus: 'demo',
+  source: null,
+  lastVerified: null,
+  isSynthetic: true,
+});
+
+export const services: ServiceResource[] = [
+  sample(1, 'accommodation', 'qionghai', ['zh', 'en'],
+    { zh: '示例海滨度假酒店', en: 'Sample Coastal Resort', ru: 'Пример: отель на побережье' },
+    { zh: '靠近海滩的安静客房，适合多日停留。', en: 'Quiet rooms near the beach, suited to longer stays.', ru: 'Тихие номера у пляжа, удобны для долгого отдыха.' }),
+  sample(2, 'accommodation', 'sanya', ['zh', 'en', 'ru'],
+    { zh: '示例海湾公寓', en: 'Sample Bay Apartments', ru: 'Пример: апартаменты у бухты' },
+    { zh: '带厨房的家庭公寓，前台可用俄语沟通。', en: 'Family apartments with a kitchen and a Russian-speaking front desk.', ru: 'Семейные апартаменты с кухней и русскоязычной стойкой регистрации.' }),
+  sample(3, 'transportation', 'qionghai', ['zh'],
+    { zh: '示例车站接送', en: 'Sample Station Transfer', ru: 'Пример: трансфер с вокзала' },
+    { zh: '往返琼海站与住处的专车接送。', en: 'Private car between Qionghai station and your stay.', ru: 'Машина между вокзалом Цюнхая и местом проживания.' }),
+  sample(4, 'transportation', 'haikou', ['zh', 'en'],
+    { zh: '示例机场接机', en: 'Sample Airport Pickup', ru: 'Пример: встреча в аэропорту' },
+    { zh: '在到达厅举牌接机，可协助搬运行李。', en: 'Name-board pickup in arrivals, with help for luggage.', ru: 'Встреча с табличкой в зале прилёта и помощь с багажом.' }),
+  sample(5, 'wellness', 'qionghai', ['zh', 'en'],
+    { zh: '示例温泉庭院', en: 'Sample Hot Spring Garden', ru: 'Пример: сад горячих источников' },
+    { zh: '户外温泉池和休息区，需提前预约。', en: 'Outdoor pools and a rest area. Booking needed.', ru: 'Бассейны под открытым небом и зона отдыха. Нужна запись.' }),
+  sample(6, 'wellness', 'wanning', ['zh', 'ru'],
+    { zh: '示例太极晨练', en: 'Sample Morning Tai Chi', ru: 'Пример: утренняя тайцзи' },
+    { zh: '面向初学者的小班户外课程。', en: 'Small outdoor class for beginners.', ru: 'Занятия в небольшой группе для начинающих.' }),
+  sample(7, 'interpretation', 'qionghai', ['zh', 'ru'],
+    { zh: '示例中俄陪同翻译', en: 'Sample Chinese-Russian Interpreter', ru: 'Пример: китайско-русский переводчик' },
+    { zh: '入住、出行和活动现场的陪同口译。', en: 'In-person help at check-in, on the road and during activities.', ru: 'Сопровождение при заселении, в дороге и на занятиях.' }),
+  sample(8, 'interpretation', 'sanya', ['zh', 'en'],
+    { zh: '示例电话口译', en: 'Sample Phone Interpreter', ru: 'Пример: переводчик по телефону' },
+    { zh: '通过电话协助简短沟通。', en: 'Short conversations interpreted by phone.', ru: 'Помощь в коротких разговорах по телефону.' }),
+  sample(9, 'travel', 'haikou', ['zh', 'en'],
+    { zh: '示例老街导览', en: 'Sample Old Street Walk', ru: 'Пример: прогулка по старой улице' },
+    { zh: '两小时步行游览，节奏平缓。', en: 'Two-hour guided walk at an easy pace.', ru: 'Двухчасовая прогулка с гидом в спокойном темпе.' }),
+  sample(10, 'travel', 'wanning', ['zh', 'en', 'ru'],
+    { zh: '示例植物园半日游', en: 'Sample Botanical Half-Day', ru: 'Пример: полдня в ботаническом саду' },
+    { zh: '参观热带植物，并品尝本地咖啡。', en: 'Tropical plants and a local coffee tasting.', ru: 'Тропические растения и дегустация местного кофе.' }),
+  sample(11, 'coordination', 'qionghai', ['zh', 'en', 'ru'],
+    { zh: '示例行程协调员', en: 'Sample Trip Coordinator', ru: 'Пример: координатор поездки' },
+    { zh: '逐项确认住宿、接送和预约，并统一回复。', en: 'Confirms rooms, transfers and bookings, then replies once with everything.', ru: 'Подтверждает номера, трансфер и записи и присылает один общий ответ.' }),
+  sample(12, 'coordination', 'sanya', ['zh', 'en'],
+    { zh: '示例到达协助', en: 'Sample Arrival Support', ru: 'Пример: помощь по прибытии' },
+    { zh: '协助办理入住，并说明周边设施。', en: 'Help with check-in and a short introduction to the area.', ru: 'Помощь при заселении и краткое знакомство с районом.' }),
+];

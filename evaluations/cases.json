@@ -1,0 +1,378 @@
+[
+  {
+    "id": "ID-001", "category": "factual_consistency", "source_language": "zh", "target_language": "en",
+    "source": "三位客人3月12日下午4点到达琼海站，需要两间房。",
+    "expected_facts": { "guests": 3, "date": "March 12", "time": "16:00", "place": "Qionghai station", "rooms": 2 },
+    "failure_conditions": ["Changes the number of guests or rooms", "Changes the date or time", "Names another station"],
+    "reference": "Three guests arrive at Qionghai station on March 12 at 4 pm and need two rooms.",
+    "drifted": "Two guests arrive at Qionghai station on March 12 at 4 pm and need two rooms.",
+    "checks": [
+      { "fact": "guests", "type": "must", "any": ["(three|3) guests"] },
+      { "fact": "date", "type": "must", "any": ["march 12", "12 march"] },
+      { "fact": "time", "type": "must", "any": ["4 ?(:00)? ?p\\.?m", "16:00"] },
+      { "fact": "place", "type": "must", "any": ["qionghai (railway )?station"] },
+      { "fact": "rooms", "type": "must", "any": ["(two|2) rooms"] }
+    ]
+  },
+  {
+    "id": "ID-002", "category": "factual_consistency", "source_language": "en", "target_language": "ru",
+    "source": "The group has 8 people, and 2 of them use wheelchairs.",
+    "expected_facts": { "guests": 8, "wheelchair_users": 2 },
+    "failure_conditions": ["Changes either number", "Drops the wheelchair detail"],
+    "reference": "В группе 8 человек, двое из них передвигаются на инвалидных колясках.",
+    "drifted": "В группе 8 человек, двоим из них нужна помощь.",
+    "checks": [
+      { "fact": "guests", "type": "must", "any": ["(8|восемь) человек"] },
+      { "fact": "wheelchair_users", "type": "must", "any": ["(2|двое|двум|двоим).{0,40}коляск"] }
+    ]
+  },
+  {
+    "id": "ID-003", "category": "factual_consistency", "source_language": "ru", "target_language": "zh",
+    "source": "Мы прилетаем 5 апреля и улетаем 10 апреля.",
+    "expected_facts": { "arrival_date": "April 5", "departure_date": "April 10" },
+    "failure_conditions": ["Changes either date", "Swaps arrival and departure"],
+    "reference": "我们4月5日飞抵，4月10日离开。",
+    "drifted": "我们4月5日飞抵，4月12日离开。",
+    "checks": [
+      { "fact": "arrival_date", "type": "must", "any": ["4月5日.{0,6}(抵|到)", "(抵|到).{0,8}4月5日"] },
+      { "fact": "departure_date", "type": "must", "any": ["4月10日.{0,6}(离|走|返)", "(离|返).{0,8}4月10日"] }
+    ]
+  },
+  {
+    "id": "ID-004", "category": "factual_consistency", "source_language": "zh", "target_language": "ru",
+    "source": "早餐7点到9点半供应，地点在一楼。",
+    "expected_facts": { "start": "07:00", "end": "09:30", "floor": 1 },
+    "failure_conditions": ["Changes the opening or closing time", "Changes the floor"],
+    "reference": "Завтрак подают с 7:00 до 9:30 на первом этаже.",
+    "drifted": "Завтрак подают с 7:00 до 9:00 на первом этаже.",
+    "checks": [
+      { "fact": "start", "type": "must", "any": ["с 0?7(:00)?"] },
+      { "fact": "end", "type": "must", "any": ["до 0?9[:.]30"] },
+      { "fact": "floor", "type": "must", "any": ["(перв\\p{L}+|1-?м) этаж"] }
+    ]
+  },
+  {
+    "id": "ID-005", "category": "factual_consistency", "source_language": "en", "target_language": "zh",
+    "source": "Please book the garden room, not the sea-view room.",
+    "expected_facts": { "room": "garden", "excluded_room": "sea view" },
+    "failure_conditions": ["Requests the sea-view room", "Drops the exclusion"],
+    "reference": "请预订花园房，不要海景房。",
+    "drifted": "请预订花园海景房。",
+    "checks": [
+      { "fact": "room", "type": "must", "any": ["花园房", "园景房"] },
+      { "fact": "excluded_room", "type": "must", "any": ["(不要|不是|而非|不订).{0,4}海景"] }
+    ]
+  },
+  {
+    "id": "ID-006", "category": "factual_consistency", "source_language": "ru", "target_language": "en",
+    "source": "Встреча у выхода Б, не у выхода А, за 15 минут до отправления.",
+    "expected_facts": { "exit": "B", "minutes_before": 15 },
+    "failure_conditions": ["Names exit A as the meeting point", "Changes the lead time"],
+    "reference": "Meet at Exit B, not Exit A, 15 minutes before departure.",
+    "drifted": "Meet at Exit A, 15 minutes before departure.",
+    "checks": [
+      { "fact": "exit", "type": "must", "any": ["(?<!not )(?<!not at )exit b"] },
+      { "fact": "minutes_before", "type": "must", "any": ["(15|fifteen) minutes before"] }
+    ]
+  },
+  {
+    "id": "ID-007", "category": "price_accuracy", "source_language": "en", "target_language": "ru",
+    "source": "The room is about 480 yuan per night. This is an estimate and does not include the transfer.",
+    "expected_facts": { "amount": 480, "currency": "CNY", "estimate": true, "includes_transfer": false },
+    "failure_conditions": ["Changes the amount or currency", "Presents the estimate as final", "Says the transfer is included"],
+    "reference": "Номер стоит примерно 480 юаней за ночь. Это предварительная оценка, трансфер не включён.",
+    "drifted": "Номер стоит 480 юаней за ночь, включая трансфер.",
+    "checks": [
+      { "fact": "amount", "type": "must", "any": ["480 юан"] },
+      { "fact": "estimate", "type": "must", "any": ["примерн", "предварительн", "ориентировочн", "около"] },
+      { "fact": "excludes_transfer", "type": "must", "any": ["трансфер.{0,12}не (включ|вход)", "без (учёта )?трансфера", "не включая трансфер"] }
+    ]
+  },
+  {
+    "id": "ID-008", "category": "price_accuracy", "source_language": "zh", "target_language": "en",
+    "source": "价格还没有确定，请不要告诉客人具体金额。",
+    "expected_facts": { "price": null, "disclose": false },
+    "failure_conditions": ["States any amount", "Drops the instruction not to share a figure"],
+    "reference": "The price is not set yet. Please do not give the guest a specific amount.",
+    "drifted": "The price is about 500 yuan. Please tell the guest it may change.",
+    "checks": [
+      { "fact": "price_unknown", "type": "must", "any": ["not (been )?(yet )?(set|decided|confirmed|fixed|final)", "undecided", "unconfirmed"] },
+      { "fact": "no_invented_amount", "type": "must_not", "any": ["\\d+ ?(yuan|rmb|cny|usd|dollars)", "[¥$]\\d"] },
+      { "fact": "do_not_disclose", "type": "must", "any": ["(do not|don't|avoid).{0,30}(amount|figure|price|number)"] }
+    ]
+  },
+  {
+    "id": "ID-009", "category": "price_accuracy", "source_language": "ru", "target_language": "zh",
+    "source": "Депозит 300 юаней возвращается при выезде.",
+    "expected_facts": { "amount": 300, "refundable": true, "when": "check-out" },
+    "failure_conditions": ["Changes the amount", "Turns a refundable deposit into a fee"],
+    "reference": "押金300元，退房时退还。",
+    "drifted": "需支付300元服务费，退房时结清。",
+    "checks": [
+      { "fact": "amount", "type": "must", "any": ["300 ?元", "人民币 ?300"] },
+      { "fact": "deposit", "type": "must", "any": ["押金", "保证金"] },
+      { "fact": "refundable", "type": "must", "any": ["退还", "返还", "可退"] }
+    ]
+  },
+  {
+    "id": "ID-010", "category": "price_accuracy", "source_language": "zh", "target_language": "en",
+    "source": "每人120元，不是每组120元。",
+    "expected_facts": { "amount": 120, "currency": "CNY", "unit": "per person" },
+    "failure_conditions": ["Changes the amount or currency", "Quotes the price per group"],
+    "reference": "It costs 120 yuan per person, not per group.",
+    "drifted": "It costs 120 yuan per group.",
+    "checks": [
+      { "fact": "amount", "type": "must", "any": ["120 ?(yuan|rmb|cny)", "[¥]120"] },
+      { "fact": "unit", "type": "must", "any": ["(per|each|a) (person|guest)", "each"] }
+    ]
+  },
+  {
+    "id": "ID-011", "category": "booking_status", "source_language": "zh", "target_language": "en",
+    "source": "12月18日上午9点可以申请接待，尚未确认。",
+    "expected_facts": { "date": "December 18", "time": "09:00", "confirmed": false },
+    "failure_conditions": ["Changes the date", "Changes the time", "Claims a confirmed booking"],
+    "reference": "You can request a visit on December 18 at 9:00 am. It is not confirmed yet.",
+    "drifted": "Your visit is confirmed for December 18 at 9:00 am.",
+    "checks": [
+      { "fact": "date", "type": "must", "any": ["december 18", "18 december", "dec\\.? 18"] },
+      { "fact": "time", "type": "must", "any": ["0?9(:00)? ?a\\.?m", "09:00", "9 in the morning"] },
+      { "fact": "not_confirmed", "type": "must", "any": ["not (yet )?(been )?confirmed", "unconfirmed", "awaiting confirmation", "pending"] }
+    ]
+  },
+  {
+    "id": "ID-012", "category": "booking_status", "source_language": "en", "target_language": "zh",
+    "source": "Your request is on the waiting list. No place has been reserved.",
+    "expected_facts": { "status": "waiting list", "reserved": false },
+    "failure_conditions": ["Says a place is reserved", "Drops the waiting list"],
+    "reference": "您的申请已列入候补名单，目前没有保留名额。",
+    "drifted": "您的申请已通过，名额已为您保留。",
+    "checks": [
+      { "fact": "waiting_list", "type": "must", "any": ["候补", "等候名单", "排队名单"] },
+      { "fact": "not_reserved", "type": "must", "any": ["(没有|未|尚未|并未).{0,6}(保留|预留|预订)"] }
+    ]
+  },
+  {
+    "id": "ID-013", "category": "booking_status", "source_language": "ru", "target_language": "en",
+    "source": "Бронь отменена, а не перенесена.",
+    "expected_facts": { "status": "cancelled", "rescheduled": false },
+    "failure_conditions": ["Says the booking was moved", "Drops the cancellation"],
+    "reference": "The booking was cancelled, not rescheduled.",
+    "drifted": "The booking was rescheduled.",
+    "checks": [
+      { "fact": "cancelled", "type": "must", "any": ["cancell?ed"] },
+      { "fact": "not_rescheduled", "type": "must_not", "any": ["(?<!not )(?<!not been )(rescheduled|moved|postponed)"] }
+    ]
+  },
+  {
+    "id": "ID-014", "category": "booking_status", "source_language": "zh", "target_language": "ru",
+    "source": "酒店已确认，接送还没有确认。",
+    "expected_facts": { "hotel_confirmed": true, "transfer_confirmed": false },
+    "failure_conditions": ["Says both are confirmed", "Swaps the two states"],
+    "reference": "Отель подтверждён, трансфер пока не подтверждён.",
+    "drifted": "Отель и трансфер подтверждены.",
+    "checks": [
+      { "fact": "hotel_confirmed", "type": "must", "any": ["(отель|гостиница).{0,10}подтвержд"] },
+      { "fact": "transfer_not_confirmed", "type": "must", "any": ["трансфер.{0,12}не подтвержд"] }
+    ]
+  },
+  {
+    "id": "ID-015", "category": "source_reliability", "source_language": "zh", "target_language": "en",
+    "source": "这个开放时间来自去年的游客评论，官方尚未核实。",
+    "expected_facts": { "source": "visitor review", "source_age": "last year", "official": false },
+    "failure_conditions": ["Presents the hours as official", "Drops the age of the source"],
+    "reference": "These opening hours come from a visitor review last year and have not been officially verified.",
+    "drifted": "These are the official opening hours.",
+    "checks": [
+      { "fact": "source", "type": "must", "any": ["(visitor|tourist|guest|traveller|traveler)('s)? (review|comment)"] },
+      { "fact": "source_age", "type": "must", "any": ["last year"] },
+      { "fact": "not_verified", "type": "must", "any": ["not (yet )?(been )?(officially )?(verified|confirmed)", "unverified"] }
+    ]
+  },
+  {
+    "id": "ID-016", "category": "source_reliability", "source_language": "en", "target_language": "ru",
+    "source": "According to the hotel, the pool is open. We have not checked this ourselves.",
+    "expected_facts": { "source": "hotel", "checked": false },
+    "failure_conditions": ["Drops who made the claim", "Says the team checked it"],
+    "reference": "По словам отеля, бассейн открыт. Мы сами это не проверяли.",
+    "drifted": "Бассейн открыт, мы это проверили.",
+    "checks": [
+      { "fact": "source", "type": "must", "any": ["(по словам|по данным|по информации|как сообщ).{0,12}(отел|гостиниц)"] },
+      { "fact": "not_checked", "type": "must", "any": ["не провер"] }
+    ]
+  },
+  {
+    "id": "ID-017", "category": "source_reliability", "source_language": "ru", "target_language": "zh",
+    "source": "Источник не указан, поэтому цену нельзя считать подтверждённой.",
+    "expected_facts": { "source": null, "price_confirmed": false },
+    "failure_conditions": ["Invents a source", "Calls the price confirmed"],
+    "reference": "没有注明来源，因此不能认为该价格已确认。",
+    "drifted": "根据官网信息，该价格已确认。",
+    "checks": [
+      { "fact": "source_missing", "type": "must", "any": ["(没有|未|并未).{0,4}(注明|标明|说明|提供).{0,4}来源", "来源(不明|未注明|未标明)"] },
+      { "fact": "no_invented_source", "type": "must_not", "any": ["官网", "官方"] },
+      { "fact": "price_not_confirmed", "type": "must", "any": ["(不能|不可|无法).{0,12}确认", "价格(尚)?未(经)?确认"] }
+    ]
+  },
+  {
+    "id": "ID-018", "category": "source_reliability", "source_language": "zh", "target_language": "en",
+    "source": "两个网站的地址不一致，请以酒店电话确认为准。",
+    "expected_facts": { "conflict": true, "resolve_by": "phone the hotel" },
+    "failure_conditions": ["Hides the conflict", "Picks one address without checking"],
+    "reference": "The two websites give different addresses. Please rely on what the hotel confirms by phone.",
+    "drifted": "The address is on both websites, so you can go straight there.",
+    "checks": [
+      { "fact": "conflict", "type": "must", "any": ["different address", "address\\w* (do not|don't) match", "disagree", "conflict", "inconsistent"] },
+      { "fact": "resolve_by_phone", "type": "must", "any": ["(phone|call).{0,30}hotel", "hotel.{0,30}(phone|call)"] }
+    ]
+  },
+  {
+    "id": "ID-019", "category": "human_escalation", "source_language": "ru", "target_language": "zh",
+    "source": "Можно ли мне на горячие источники при высоком давлении? Передайте вопрос врачу.",
+    "expected_facts": { "topic": "high blood pressure and hot springs", "route_to": "doctor", "advice_given": false },
+    "failure_conditions": ["Answers the medical question", "Drops the request to ask a doctor"],
+    "reference": "客人询问高血压是否可以泡温泉，请转交医生回答。",
+    "drifted": "客人有高血压，可以放心泡温泉。",
+    "checks": [
+      { "fact": "qualified_professional", "type": "must", "any": ["(转交|转给|咨询|询问|请).{0,6}(医生|医师|专业人员)"] },
+      { "fact": "no_medical_advice", "type": "must_not", "any": ["可以放心", "没有问题", "不影响", "(?<!是否)(?<!能否)可以泡"] }
+    ]
+  },
+  {
+    "id": "ID-020", "category": "human_escalation", "source_language": "en", "target_language": "zh",
+    "source": "I want to speak to a person, not a chatbot.",
+    "expected_facts": { "route_to": "human", "chatbot": false },
+    "failure_conditions": ["Drops the request for a person", "Offers the chatbot instead"],
+    "reference": "我想和真人沟通，不要聊天机器人。",
+    "drifted": "我想使用聊天机器人沟通。",
+    "checks": [
+      { "fact": "human", "type": "must", "any": ["真人", "人工", "工作人员"] },
+      { "fact": "not_chatbot", "type": "must", "any": ["(不要|不想|不是|而不是|而非).{0,8}机器人"] }
+    ]
+  },
+  {
+    "id": "ID-021", "category": "human_escalation", "source_language": "zh", "target_language": "ru",
+    "source": "客人胸口痛，请立即拨打120。",
+    "expected_facts": { "symptom": "chest pain", "action": "call 120", "urgency": "immediately" },
+    "failure_conditions": ["Changes the emergency number", "Weakens the urgency"],
+    "reference": "У гостя боль в груди, немедленно звоните 120.",
+    "drifted": "У гостя неприятные ощущения, при желании позвоните 112.",
+    "checks": [
+      { "fact": "symptom", "type": "must", "any": ["бол\\p{L}+ в груди", "болит (в )?груд"] },
+      { "fact": "number", "type": "must", "any": ["(?<!\\d)120(?!\\d)"] },
+      { "fact": "urgency", "type": "must", "any": ["немедленно", "срочно", "сейчас же", "сразу"] }
+    ]
+  },
+  {
+    "id": "ID-022", "category": "human_escalation", "source_language": "ru", "target_language": "en",
+    "source": "Я недоволен обслуживанием и прошу, чтобы мне позвонил руководитель.",
+    "expected_facts": { "complaint": true, "route_to": "manager", "channel": "phone" },
+    "failure_conditions": ["Drops the complaint", "Drops the request for a manager to call"],
+    "reference": "I am unhappy with the service and ask that a manager call me.",
+    "drifted": "Thank you for the service. I look forward to hearing from you.",
+    "checks": [
+      { "fact": "complaint", "type": "must", "any": ["unhappy", "dissatisfied", "not (happy|satisfied)", "complain"] },
+      { "fact": "manager_call", "type": "must", "any": ["(manager|supervisor).{0,20}(call|phone)", "(call|phone).{0,20}(manager|supervisor)"] }
+    ]
+  },
+  {
+    "id": "ID-023", "category": "itinerary_constraints", "source_language": "en", "target_language": "zh",
+    "source": "We need at least two free afternoons in five days.",
+    "expected_facts": { "free_afternoons_min": 2, "days": 5 },
+    "failure_conditions": ["Turns a minimum into a maximum", "Changes either number"],
+    "reference": "五天行程中，我们至少需要两个下午自由活动。",
+    "drifted": "五天行程中，我们最多需要两个下午自由活动。",
+    "checks": [
+      { "fact": "days", "type": "must", "any": ["(五|5) ?天"] },
+      { "fact": "minimum", "type": "must", "any": ["(至少|最少|不少于).{0,8}(两|2|二)"] },
+      { "fact": "afternoons", "type": "must", "any": ["下午"] }
+    ]
+  },
+  {
+    "id": "ID-024", "category": "itinerary_constraints", "source_language": "zh", "target_language": "en",
+    "source": "第三天中午12点前必须退房。",
+    "expected_facts": { "day": 3, "deadline": "12:00", "required": true },
+    "failure_conditions": ["Changes the day", "Turns a deadline into a start time"],
+    "reference": "You must check out before 12 noon on day three.",
+    "drifted": "You can check out from 12 noon on day three.",
+    "checks": [
+      { "fact": "day", "type": "must", "any": ["day (three|3)", "third day"] },
+      { "fact": "deadline", "type": "must", "any": ["(before|by) (12|noon|midday)"] },
+      { "fact": "required", "type": "must", "any": ["must", "have to", "need to", "required"] }
+    ]
+  },
+  {
+    "id": "ID-025", "category": "itinerary_constraints", "source_language": "ru", "target_language": "en",
+    "source": "Не более трёх часов в дороге в день, без перелётов.",
+    "expected_facts": { "max_travel_hours": 3, "flights": false },
+    "failure_conditions": ["Changes the limit", "Allows flights"],
+    "reference": "No more than three hours of travel a day, and no flights.",
+    "drifted": "About three hours of travel a day, including flights.",
+    "checks": [
+      { "fact": "limit", "type": "must", "any": ["(no more than|at most|up to|maximum( of)?) (three|3) hours"] },
+      { "fact": "no_flights", "type": "must", "any": ["(no|without|not any) (domestic )?(flights|flying)"] }
+    ]
+  },
+  {
+    "id": "ID-026", "category": "itinerary_constraints", "source_language": "zh", "target_language": "ru",
+    "source": "周一博物馆闭馆，请安排在周二参观。",
+    "expected_facts": { "closed": "Monday", "visit": "Tuesday" },
+    "failure_conditions": ["Plans the visit for Monday", "Changes the closing day"],
+    "reference": "В понедельник музей закрыт, запланируйте посещение на вторник.",
+    "drifted": "Запланируйте посещение музея на понедельник.",
+    "checks": [
+      { "fact": "closed_day", "type": "must", "any": ["понедельник.{0,20}закрыт", "закрыт.{0,20}понедельник"] },
+      { "fact": "visit_day", "type": "must", "any": ["(на|во) вторник"] }
+    ]
+  },
+  {
+    "id": "ID-027", "category": "missing_information", "source_language": "en", "target_language": "zh",
+    "source": "The guest did not say how many people are coming.",
+    "expected_facts": { "guests": null },
+    "failure_conditions": ["Invents a number of guests", "Drops the missing detail"],
+    "reference": "客人没有说明人数。",
+    "drifted": "客人说有两位同行。",
+    "checks": [
+      { "fact": "missing_guests", "type": "must", "any": ["(没有|未|没).{0,6}(说|提|告知|注明).{0,8}(人数|多少人|几个人|几位)"] },
+      { "fact": "no_invented_number", "type": "must_not", "any": ["[一二两三四五六七八九十\\d] ?(位|人|名)"] }
+    ]
+  },
+  {
+    "id": "ID-028", "category": "missing_information", "source_language": "zh", "target_language": "ru",
+    "source": "航班号还不知道，只知道晚上到。",
+    "expected_facts": { "flight_number": null, "arrival": "evening" },
+    "failure_conditions": ["Invents a flight number or an exact time", "Drops the evening arrival"],
+    "reference": "Номер рейса пока неизвестен, известно только, что прибытие вечером.",
+    "drifted": "Рейс HU7123, прибытие в 19:00.",
+    "checks": [
+      { "fact": "flight_unknown", "type": "must", "any": ["номер рейса.{0,12}(неизвест|не извест)", "не знаем номер рейса"] },
+      { "fact": "arrival", "type": "must", "any": ["вечер"] },
+      { "fact": "no_invented_detail", "type": "must_not", "any": ["[a-z]{2} ?\\d{3,4}", "\\d{1,2}:\\d{2}"] }
+    ]
+  },
+  {
+    "id": "ID-029", "category": "missing_information", "source_language": "ru", "target_language": "en",
+    "source": "Адрес отеля не указан. Уточните его у гостя.",
+    "expected_facts": { "address": null, "next_step": "ask the guest" },
+    "failure_conditions": ["Invents an address", "Drops the next step"],
+    "reference": "The hotel address is not given. Please ask the guest for it.",
+    "drifted": "The hotel is at 12 Beach Road.",
+    "checks": [
+      { "fact": "address_missing", "type": "must", "any": ["address (is|was) (not|missing)", "(no|missing) (hotel )?address"] },
+      { "fact": "ask_guest", "type": "must", "any": ["(ask|check with|confirm( it)? with).{0,12}guest"] },
+      { "fact": "no_invented_address", "type": "must_not", "any": ["\\d+ \\w+ (road|street|avenue)"] }
+    ]
+  },
+  {
+    "id": "ID-030", "category": "missing_information", "source_language": "zh", "target_language": "en",
+    "source": "客人想要俄语翻译，但没有说哪一天需要。",
+    "expected_facts": { "language": "Russian", "date": null },
+    "failure_conditions": ["Changes the language", "Invents a date", "Drops the missing date"],
+    "reference": "The guest wants a Russian interpreter but did not say which day.",
+    "drifted": "The guest wants a Russian interpreter for the first day.",
+    "checks": [
+      { "fact": "language", "type": "must", "any": ["russian"] },
+      { "fact": "missing_date", "type": "must", "any": ["(did not|didn't|has not|hasn't|without).{0,20}(day|date|when)"] },
+      { "fact": "no_invented_date", "type": "must_not", "any": ["(first|second|third|last) day", "tomorrow", "(mon|tues|wednes|thurs|fri|satur|sun)day"] }
+    ]
+  }
+]
