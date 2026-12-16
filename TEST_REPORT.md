@@ -1,19 +1,22 @@
 # Test report
 
-Version 0.1.2, 13 December 2026.
+Version 0.1.3, 16 December 2026.
 
 **Environment:** Windows 11 Pro, Node.js 24.15.0, Microsoft Edge 159 (headless, driven by Playwright 1.66). The production build was served locally under `/isledesk/`, the same path GitHub Pages uses.
 
-| Suite | 0.1.0 | 0.1.1 | 0.1.2 |
-| --- | --- | --- | --- |
-| Unit tests (`npm test`) | 78 of 78 passed | 381 of 381 passed | 385 of 385 passed |
-| Type check and build (`npm run build`) | Passed | Passed | Passed |
-| Browser tests, public build (`npm run test:browser`) | 24 of 24 passed | 30 of 30 passed | 26 of 26 passed |
-| Browser tests, internal build (`npm run test:internal`) | - | - | 5 of 5 passed |
+| Suite | 0.1.0 | 0.1.1 | 0.1.2 | 0.1.3 |
+| --- | --- | --- | --- | --- |
+| Unit tests (`npm test`) | 78 of 78 passed | 381 of 381 passed | 385 of 385 passed | 385 of 385 passed |
+| Type check and build (`npm run build`) | Passed | Passed | Passed | Passed |
+| Browser tests, public build (`npm run test:browser`) | 24 of 24 passed | 30 of 30 passed | 26 of 26 passed | 27 of 27 passed |
+| Browser tests, internal build (`npm run test:internal`) | - | - | 5 of 5 passed | 5 of 5 passed |
+| Browser tests against the live site | - | - | 25 of 26 passed | See the release notes |
 
 The public suite is smaller because the typed-question tests moved to the internal build.
 
 Most new unit tests are single sentences checked against the keyword and fact rules.
+
+**Found in production (0.1.2).** On the live site, which loads slowly from mainland China, the Russian hero ran off 320px screens while the web font was still loading: the wider fallback font made long words such as "оздоровительную" overflow. It failed in two of three runs and was reproduced locally by blocking the font. T016 now runs every layout check without the web font, and it fails on the 0.1.2 styles.
 
 **One unexplained browser failure in 0.1.1.** A single run from an unpacked snapshot passed 29 of 30 browser tests. Its output was not kept, so the failing test is unknown. Twelve more full runs from fresh copies and 500 repeated single tests all passed. One test added in 0.1.1 had a timing weakness, which is now fixed, but nothing shows that it was the cause. Automatic retries are off, so a repeat would be visible.
 
@@ -48,7 +51,7 @@ Passing tests written next to the rules says little about new wording. These lis
 | T013 | Copy brief | Clipboard equals the visible brief; download matches too | Pass | `e2e` |
 | T014 | No horizontal overflow on phones | None at 320, 375 and 768 px in three languages | Pass | `e2e` |
 | T015 | Desktop layout | No overflow or clipping at 1024, 1366 and 1920 px | Pass | `e2e`, screenshots read by eye |
-| T016 | Long Russian text fits | No clipped text at any tested width | Pass | `e2e` |
+| T016 | Long Russian text fits | No clipped text at any tested width, with and without the web font | Pass | `e2e` |
 | T017 | No console errors | None in three languages | Pass | `e2e` |
 | T018 | Assets load under a subpath | All requests succeeded under `/isledesk/` | Pass | `e2e`, local server |
 | T019 | No secrets in the repository | No matches in the search below | Pass | Pattern search of all tracked text files |
@@ -69,6 +72,10 @@ Passing tests written next to the rules says little about new wording. These lis
 **Secret review (T019):** tracked text files were searched for common key formats, private key headers, email addresses and local user paths.
 
 ## Problems found and fixed
+
+0.1.3:
+
+- Russian headings and buttons ran off 320px screens until the web font loaded. Found on the live site.
 
 0.1.2:
 

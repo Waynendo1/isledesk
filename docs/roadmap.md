@@ -2,6 +2,10 @@
 
 No dates are promised. An item is done when it runs and has a test.
 
+## Done in 0.1.3
+
+- Russian headings wrap on small screens before the web font has loaded
+
 ## Done in 0.1.2
 
 - Public page limited to fixed contact examples; text box moved to an internal build

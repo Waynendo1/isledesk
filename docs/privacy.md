@@ -1,6 +1,6 @@
 # Data and privacy
 
-This describes the public version 0.1.2.
+This describes the public version 0.1.3.
 
 - **Trip choices** stay in the open tab. Closing it removes them.
 - **Questions:** the public page has no text input. Visitors choose from fixed examples.

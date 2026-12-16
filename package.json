@@ -1,6 +1,6 @@
 {
   "name": "isledesk",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "A multilingual planner for wellness trips to Hainan. Rule-based prototype with sample data.",
   "license": "MIT",

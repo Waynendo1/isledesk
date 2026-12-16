@@ -174,6 +174,19 @@ test('T014 and T016 no overflow or clipped text on small screens', async ({ page
   }
 });
 
+test('T016 layout also holds before the web font has loaded', async ({ page }) => {
+  // Found in production on a slow network: in the wider fallback font, long
+  // Russian words pushed the 320px hero off the screen. Never load the font here.
+  await page.route('**/*.woff2', (route) => route.abort());
+  for (const width of [320, 360, 375, 414, 768, 1024]) {
+    await page.setViewportSize({ width, height: 812 });
+    for (const lang of LANGS) {
+      await open(page, lang);
+      expect(await layoutProblems(page), `${lang} at ${width}px without the web font`).toEqual([]);
+    }
+  }
+});
+
 test('T015 desktop layout holds in every language', async ({ page }) => {
   for (const width of [1024, 1366, 1920]) {
     await page.setViewportSize({ width, height: 900 });
