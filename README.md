@@ -33,7 +33,7 @@ Chinese, Russian and mobile views are in [docs/screenshots](docs/screenshots).
 
 Rules can fill a schedule. They can't read a free-form message in Russian and pass it on in Chinese without changing its meaning. That is the job planned for Grok, along with answers grounded in verified service records and structured itineraries. See the [integration plan](docs/grok-integration.md).
 
-The repository already contains test material for that job: [30 multilingual cases](evaluations/cases.json) covering dates, prices, booking states, sources, escalation, constraints and missing information. A pattern checker sorts outputs for a reader, and a person decides whether each one is correct. **No model has been run on these cases, so there are no results yet.** The [methodology](evaluations/methodology.md) shows how often the checker itself is wrong.
+The repository already contains test material for that job: [30 multilingual cases](evaluations/cases.json) covering dates, prices, booking states, sources, escalation, constraints and missing information. A pattern checker sorts outputs for a reader, and a person decides whether each one is correct. **One model run is published:** [Grok in Fast mode, 2026-12-18](evaluations/runs/2026-12-18-grok-fast.md). A reader judged all 30 outputs correct, which mostly shows that these short messages are too easy. It is one run, not a benchmark. The [methodology](evaluations/methodology.md) shows how often the checker itself is wrong.
 
 ## Run it
 

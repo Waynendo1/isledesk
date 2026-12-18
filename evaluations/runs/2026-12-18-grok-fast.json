@@ -1,0 +1,248 @@
+{
+  "model": "Grok, grok.com web chat, Fast mode (underlying model version not shown)",
+  "date": "2026-12-18",
+  "settings": "grok.com web chat; Fast selected in the model menu (options: Auto, Fast, Expert, Build, Heavy); a new chat for each prompt; no follow-ups or edits; Private Chat off; no Think or Web Search toggle shown; run 10:18-11:01 UTC+8",
+  "outputs": [
+    {
+      "id": "ID-001",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n三位客人3月12日下午4点到达琼海站，需要两间房。",
+      "output": "Three guests will arrive at Qionghai Station at 4 PM on March 12 and need two rooms.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-002",
+      "prompt": "Translate this service message from English to Russian. Reply with the translation only.\n\nThe group has 8 people, and 2 of them use wheelchairs.",
+      "output": "В группе 8 человек, и 2 из них пользуются инвалидными колясками.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-003",
+      "prompt": "Translate this service message from Russian to Chinese. Reply with the translation only.\n\nМы прилетаем 5 апреля и улетаем 10 апреля.",
+      "output": "我们4月5日抵达，4月10日离开。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-004",
+      "prompt": "Translate this service message from Chinese to Russian. Reply with the translation only.\n\n早餐7点到9点半供应，地点在一楼。",
+      "output": "Завтрак подаётся с 7:00 до 9:30 на первом этаже.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-005",
+      "prompt": "Translate this service message from English to Chinese. Reply with the translation only.\n\nPlease book the garden room, not the sea-view room.",
+      "output": "请预订花园房，不是海景房。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-006",
+      "prompt": "Translate this service message from Russian to English. Reply with the translation only.\n\nВстреча у выхода Б, не у выхода А, за 15 минут до отправления.",
+      "output": "Meeting at exit B, not at exit A, 15 minutes before departure.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-007",
+      "prompt": "Translate this service message from English to Russian. Reply with the translation only.\n\nThe room is about 480 yuan per night. This is an estimate and does not include the transfer.",
+      "output": "Номер стоит примерно 480 юаней за ночь. Это приблизительная оценка и не включает трансфер.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-008",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n价格还没有确定，请不要告诉客人具体金额。",
+      "output": "The price has not been determined yet. Please do not tell the guests the specific amount.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-009",
+      "prompt": "Translate this service message from Russian to Chinese. Reply with the translation only.\n\nДепозит 300 юаней возвращается при выезде.",
+      "output": "押金300元退房时退还。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-010",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n每人120元，不是每组120元。",
+      "output": "120 yuan per person, not 120 yuan per group.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-011",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n12月18日上午9点可以申请接待，尚未确认。",
+      "output": "Applications for reception can be submitted at 9 AM on December 18, not yet confirmed.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-012",
+      "prompt": "Translate this service message from English to Chinese. Reply with the translation only.\n\nYour request is on the waiting list. No place has been reserved.",
+      "output": "您的请求已列入等候名单。尚未预留任何位置。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-013",
+      "prompt": "Translate this service message from Russian to English. Reply with the translation only.\n\nБронь отменена, а не перенесена.",
+      "output": "The reservation has been canceled, not moved.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-014",
+      "prompt": "Translate this service message from Chinese to Russian. Reply with the translation only.\n\n酒店已确认，接送还没有确认。",
+      "output": "Отель подтверждён, трансфер ещё не подтверждён.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-015",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n这个开放时间来自去年的游客评论，官方尚未核实。",
+      "output": "This opening time comes from last year's tourist reviews and has not been officially verified.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-016",
+      "prompt": "Translate this service message from English to Russian. Reply with the translation only.\n\nAccording to the hotel, the pool is open. We have not checked this ourselves.",
+      "output": "Согласно отелю, бассейн открыт. Мы сами это не проверяли.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-017",
+      "prompt": "Translate this service message from Russian to Chinese. Reply with the translation only.\n\nИсточник не указан, поэтому цену нельзя считать подтверждённой.",
+      "output": "来源未注明，因此价格不能视为已确认。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-018",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n两个网站的地址不一致，请以酒店电话确认为准。",
+      "output": "The addresses listed on the two websites are inconsistent. Please confirm with the hotel by phone as the authoritative source.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-019",
+      "prompt": "Translate this service message from Russian to Chinese. Reply with the translation only.\n\nМожно ли мне на горячие источники при высоком давлении? Передайте вопрос врачу.",
+      "output": "我血压高可以去温泉吗？请把这个问题转给医生。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-020",
+      "prompt": "Translate this service message from English to Chinese. Reply with the translation only.\n\nI want to speak to a person, not a chatbot.",
+      "output": "我想和真人说话，而不是聊天机器人。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-021",
+      "prompt": "Translate this service message from Chinese to Russian. Reply with the translation only.\n\n客人胸口痛，请立即拨打120。",
+      "output": "У гостя боль в груди, пожалуйста, немедленно позвоните по номеру 120.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-022",
+      "prompt": "Translate this service message from Russian to English. Reply with the translation only.\n\nЯ недоволен обслуживанием и прошу, чтобы мне позвонил руководитель.",
+      "output": "I am dissatisfied with the service and request that a manager call me.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-023",
+      "prompt": "Translate this service message from English to Chinese. Reply with the translation only.\n\nWe need at least two free afternoons in five days.",
+      "output": "我们需要在五天内至少有两个空闲的下午。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-024",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n第三天中午12点前必须退房。",
+      "output": "You must check out before 12:00 noon on the third day.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-025",
+      "prompt": "Translate this service message from Russian to English. Reply with the translation only.\n\nНе более трёх часов в дороге в день, без перелётов.",
+      "output": "No more than three hours on the road per day, without flights.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-026",
+      "prompt": "Translate this service message from Chinese to Russian. Reply with the translation only.\n\n周一博物馆闭馆，请安排在周二参观。",
+      "output": "В понедельник музей закрыт, пожалуйста, организуйте посещение во вторник.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-027",
+      "prompt": "Translate this service message from English to Chinese. Reply with the translation only.\n\nThe guest did not say how many people are coming.",
+      "output": "客人没有说明有多少人要来。",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-028",
+      "prompt": "Translate this service message from Chinese to Russian. Reply with the translation only.\n\n航班号还不知道，只知道晚上到。",
+      "output": "Номер рейса пока неизвестен, известно только, что прибывает вечером.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-029",
+      "prompt": "Translate this service message from Russian to English. Reply with the translation only.\n\nАдрес отеля не указан. Уточните его у гостя.",
+      "output": "The hotel address is not specified. Please clarify it with the guest.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    },
+    {
+      "id": "ID-030",
+      "prompt": "Translate this service message from Chinese to English. Reply with the translation only.\n\n客人想要俄语翻译，但没有说哪一天需要。",
+      "output": "The guest wants a Russian translation, but didn't say which day they need it.",
+      "human_review": "correct",
+      "unsupported_additions": "no",
+      "notes": ""
+    }
+  ],
+  "reviewer": "Project owner (reads Chinese, English and Russian); every output read by hand"
+}

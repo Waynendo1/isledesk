@@ -45,7 +45,7 @@ npm run dev
 
 ## 多语言评测
 
-[evaluations/cases.json](evaluations/cases.json) 包含 30 条人工编写的案例。规则核对器只负责把模型输出分类，是否正确由人逐条判断。**目前尚未用任何模型运行这些案例，因此没有结果。** 核对器自身的出错情况见[评测方法](evaluations/methodology.md)。
+[evaluations/cases.json](evaluations/cases.json) 包含 30 条人工编写的案例。规则核对器只负责把模型输出分类，是否正确由人逐条判断。**已公开一轮模型测试：**[Grok Fast 模式，2026-12-18](evaluations/runs/2026-12-18-grok-fast.md)。人工判断 30 条输出全部正确，这主要说明这批短消息太简单。这只是一轮测试，不是排行榜。 核对器自身的出错情况见[评测方法](evaluations/methodology.md)。
 
 ## 已知限制
 

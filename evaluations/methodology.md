@@ -2,7 +2,7 @@
 
 **Question:** when a service message moves between Chinese, English and Russian, do the facts survive, and does the model avoid adding promises?
 
-**Current state:** the dataset and checker exist. No model has been tested, so this repository reports no accuracy, pass rate or ranking.
+**Current state:** one run is published: [Grok in Fast mode, 2026-12-18](runs/2026-12-18-grok-fast.md). One run of 30 short messages cannot support an accuracy figure, a pass rate or a ranking, so this repository still reports none.
 
 ## Dataset
 

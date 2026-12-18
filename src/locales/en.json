@@ -175,7 +175,7 @@
     "drifted": "Changes a fact",
     "original": "Original",
     "translation": "Translation",
-    "note": "Both translations were written by hand. The check compares predefined wording only. It can miss a charge or promise that a translation adds. No model has been tested yet, so there are no accuracy figures.",
+    "note": "Both translations were written by hand. The check compares predefined wording only. It can miss a charge or promise that a translation adds. One model run is published in the repository. It is a single run, so there are no accuracy figures.",
     "facts": {
       "date": "Date",
       "time": "Time",
