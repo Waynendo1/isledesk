@@ -2,7 +2,8 @@ interface ChoiceProps<T extends string | number> {
   legend: string;
   name: string;
   options: readonly T[];
-  value: T;
+  /** Undefined until the person has chosen. */
+  value: T | undefined;
   label: (option: T) => string;
   onChange: (option: T) => void;
   hideLegend?: boolean;

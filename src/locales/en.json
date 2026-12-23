@@ -37,17 +37,17 @@
   },
   "hero": {
     "title": "Plan a wellness trip to Hainan in your own language",
-    "lead": "Hotels, transfers, interpreters and wellness venues rarely share a language or a booking system. IsleDesk drafts a sample day-by-day plan and a brief you can share with a coordinator, listing what still needs confirming.",
+    "lead": "Build a day-by-day plan and send it as one link. Your coordinator opens it in their own language, marks what can be arranged and sends it back. You read the answers in yours.",
     "start": "Start planning",
-    "explore": "Explore services",
     "note": "Early prototype. Plans come from fixed rules, listings are samples, and no AI model is connected yet.",
     "mapLabel": "Choose a destination on Hainan Island",
     "mapCaption": "Schematic map. Destination: {region}",
-    "checkLink": "See where a language model would help"
+    "checkLink": "See where a language model would help",
+    "example": "See a sample reply"
   },
   "planner": {
     "title": "Plan a trip",
-    "lead": "Change any choice and the plan updates. Switch language at any time and your choices stay.",
+    "lead": "Change any choice and the plan updates. You can also swap single activities. Switching language keeps everything.",
     "formLabel": "Trip choices",
     "days": "Trip length",
     "serviceLanguage": "Service language",
@@ -69,6 +69,31 @@
       "transfer": "Transfer to confirm",
       "interpreter": "Interpreter to confirm",
       "booking": "Booking to confirm"
+    },
+    "startDate": "Arrival date (optional)",
+    "travelers": "Travelers",
+    "adults": "Adults",
+    "children": "Children",
+    "adultCount": {
+      "one": "{n} adult",
+      "few": "{n} adults",
+      "many": "{n} adults",
+      "other": "{n} adults"
+    },
+    "childCount": {
+      "one": "{n} child",
+      "few": "{n} children",
+      "many": "{n} children",
+      "other": "{n} children"
+    },
+    "fewer": "Fewer: {what}",
+    "more": "More: {what}",
+    "changeLabel": "Change activity: {slot}",
+    "reset": "Undo my changes",
+    "needNames": {
+      "transfer": "Transfer",
+      "interpreter": "Interpreter",
+      "booking": "Booking"
     }
   },
   "activities": {
@@ -120,9 +145,9 @@
     }
   },
   "handoff": {
-    "title": "Brief for a coordinator",
-    "lead": "The same facts in the language of the person who will help you. It includes only the choices above.",
-    "languageLabel": "Brief language",
+    "title": "Send it to your coordinator",
+    "lead": "The link opens this plan in the coordinator's language. They mark what can be arranged and send you a link with the answers.",
+    "languageLabel": "Coordinator's language",
     "documentTitle": "IsleDesk trip brief",
     "help": "Help needed",
     "noHelp": "None selected",
@@ -133,7 +158,73 @@
     "copy": "Copy brief",
     "copied": "Brief copied",
     "copyFailed": "Copying is blocked here. Select the text and copy it, or download the file.",
-    "download": "Download as text"
+    "download": "Download as text",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied. Send it in any messenger.",
+    "linkFailed": "Copying is blocked here. Open the link and copy its address.",
+    "openLink": "Open as the coordinator",
+    "linkPrivacy": "The link holds your dates, number of travelers and choices. Anyone who has it can read them. IsleDesk stores nothing and sends nothing.",
+    "textVersion": "Text version",
+    "print": "Print or save as PDF",
+    "dates": "Dates",
+    "noDates": "Not decided yet"
+  },
+  "reply": {
+    "requestLabel": "Trip request",
+    "requestLead": "A traveler planned this with IsleDesk. Mark what can be arranged, then copy the reply link and send it back. They will read it in their own language: {language}.",
+    "planTitle": "Plan",
+    "formTitle": "Your answers",
+    "items": {
+      "accommodation": "Rooms for these dates",
+      "transfer": "Transfer on arrival and departure",
+      "interpreter": "Interpreter",
+      "bookings": "Activities that need a booking",
+      "openingHours": "Public places in the plan"
+    },
+    "statuses": {
+      "available": "Can be arranged",
+      "unavailable": "Not possible",
+      "checking": "Still checking"
+    },
+    "placeStatuses": {
+      "available": "Open as planned",
+      "unavailable": "Not open as planned",
+      "checking": "Still checking"
+    },
+    "noAnswer": "No answer yet",
+    "pickupTime": "Pickup time on the arrival day",
+    "optional": "Optional",
+    "quoteAmount": "Price for the whole trip and group, in yuan",
+    "quoteInvalid": "Enter a whole number from 1 to 9,999,999.",
+    "quoteKindMissing": "Say whether this price is an estimate or final.",
+    "quoteIncomplete": "A price needs two more answers: whether it is an estimate or final, and whether it includes the transfer.",
+    "replyEmpty": "Answer at least one item first.",
+    "quoteKind": "This price is",
+    "estimate": "An estimate",
+    "final": "Final",
+    "transferIncluded": "Transfer in this price",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "copyReply": "Copy reply link",
+    "replyCopied": "Reply link copied. Send it back to the traveler.",
+    "openReply": "Open as the traveler",
+    "notBooking": "An answer here is not a booking. Nothing is reserved until both sides agree in writing.",
+    "replyLabel": "Coordinator's reply",
+    "replyLead": "Answered on {date}. The answers came with this link, and IsleDesk does not check who wrote them.",
+    "answersTitle": "Answers",
+    "price": "Price",
+    "noQuote": "No price given",
+    "quoteScope": "For the whole trip and group",
+    "estimateNote": "Estimate, not a final price",
+    "finalNote": "Marked as final by the coordinator",
+    "withTransfer": "Transfer included",
+    "withoutTransfer": "Transfer not included",
+    "askProfessional": "Not something a coordinator can answer",
+    "editPlan": "Change this plan",
+    "newPlan": "Make a new plan",
+    "sample": "Sample reply with invented answers",
+    "damagedTitle": "This link does not work",
+    "damagedText": "Part of the address may be missing. Ask the sender to copy it again, or start a new plan below."
   },
   "explore": {
     "title": "Explore services",
@@ -162,8 +253,8 @@
     "coordination": "Service coordination"
   },
   "check": {
-    "title": "Why this needs a strong language model",
-    "lead": "Rules can fill a schedule. They can't read a free-form message in Russian and pass it on in Chinese with every date, price and “not yet confirmed” intact. That is the work planned for Grok. This check will help a person review its output.",
+    "title": "Where a language model comes in",
+    "lead": "The plan and the answers travel as fixed choices, so nothing in them is translated. A free-form message is different: it has to be read and reworded with every date, price and “not yet confirmed” intact. That is the work planned for Grok, and this check will help a person review its output.",
     "caseLabel": "Message",
     "cases": {
       "ID-011": "Unconfirmed visit",
@@ -246,7 +337,7 @@
     },
     "human": {
       "label": "Human assistance",
-      "next": "Copy the brief from the planner and give it to the person helping you. This demo is not connected to any staff."
+      "next": "Copy the link from the planner and send it to the person helping you. This demo is not connected to any staff."
     }
   },
   "faq": {
@@ -258,27 +349,31 @@
       },
       {
         "q": "Can I get an airport transfer?",
-        "a": "You can add a transfer to your plan and it will appear in the brief. This prototype does not book vehicles."
+        "a": "You can add a transfer to your plan, and it goes into the link. This prototype does not book vehicles."
       },
       {
         "q": "Is service available in Russian?",
-        "a": "The whole interface works in Russian, and the brief can be written in Russian. A live Russian-speaking interpreter would need to be confirmed by a person."
+        "a": "The whole interface works in Russian, and so do the links in both directions. A live Russian-speaking interpreter would need to be confirmed by a person."
       },
       {
         "q": "How do I confirm a price?",
-        "a": "Ask for a written quote from the provider that states what is included. IsleDesk shows no prices because none has been verified."
+        "a": "Ask for a written quote from the provider that states what is included. IsleDesk adds no prices of its own. A price in a reply is whatever the coordinator typed."
       },
       {
         "q": "Can I change my plan?",
-        "a": "Yes. Change any choice in the planner and both the plan and the brief update."
+        "a": "Yes. Change any choice or swap a single activity. If you have already sent a link, send a new one: a link keeps the plan it was made with."
       },
       {
         "q": "Is my booking confirmed?",
-        "a": "No. IsleDesk is a demo. It does not take bookings or send requests, so nothing is reserved."
+        "a": "No. IsleDesk is a demo and takes no bookings. Even “can be arranged” in a reply means that nothing is reserved yet."
+      },
+      {
+        "q": "What does the link contain?",
+        "a": "Dates, number of travelers, choices, the plan and any answers. No names or contact details. All of it sits after the # sign, which browsers do not send to the website, but anyone who has the link can read it."
       },
       {
         "q": "How do I reach a person?",
-        "a": "No staff are connected to this demo. Copy or download the brief and give it to your own hotel, agent or host."
+        "a": "No staff are connected to this demo. Send the link or the text version to your own hotel, agent or host."
       },
       {
         "q": "Where do I take a medical question?",

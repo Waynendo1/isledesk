@@ -2,7 +2,7 @@ import type { Messages } from '../locales';
 
 export function Faq({ t }: { t: Messages }) {
   return (
-    <section className="section" id="faq">
+    <section className="section section-white" id="faq">
       <div className="wrap faq">
         <div className="section-head">
           <h2>{t.faq.title}</h2>

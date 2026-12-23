@@ -27,6 +27,10 @@ try {
     await desktop.locator('.urgent').waitFor();
     await desktop.locator('#ask').screenshot({ path: `${out}/questions-${lang}.png`, style });
     if (process.argv.includes('--full')) await desktop.screenshot({ path: `test-results/full-${lang}.png`, fullPage: true });
+    await desktop.locator('.hero .button-line').click();
+    await desktop.locator('.answers').waitFor();
+    await desktop.setViewportSize({ width: 1366, height: 1152 });
+    await desktop.screenshot({ path: `${out}/reply-${lang}.png` });
     await desktop.close();
 
     const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });

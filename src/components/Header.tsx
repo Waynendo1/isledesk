@@ -8,9 +8,11 @@ interface HeaderProps {
   t: Messages;
   lang: Lang;
   onLanguage: (lang: Lang) => void;
+  /** Off on trip pages, where these sections do not exist. */
+  sections: boolean;
 }
 
-export function Header({ t, lang, onLanguage }: HeaderProps) {
+export function Header({ t, lang, onLanguage, sections }: HeaderProps) {
   return (
     <header className="header">
       <div className="wrap header-row">
@@ -18,11 +20,13 @@ export function Header({ t, lang, onLanguage }: HeaderProps) {
           <img src="./logo.svg" alt="" width="30" height="30" />
           IsleDesk
         </a>
-        <nav aria-label={t.nav.label}>
-          <a href="#plan">{t.nav.plan}</a>
-          <a href="#explore">{t.nav.explore}</a>
-          <a href="#faq">{t.nav.faq}</a>
-        </nav>
+        {sections && (
+          <nav aria-label={t.nav.label}>
+            <a href="#plan">{t.nav.plan}</a>
+            <a href="#explore">{t.nav.explore}</a>
+            <a href="#faq">{t.nav.faq}</a>
+          </nav>
+        )}
         <div className="languages" role="group" aria-label={t.nav.language}>
           {LANGS.map((option) => (
             <button key={option} type="button" lang={HTML_LANG[option]} aria-pressed={option === lang} onClick={() => onLanguage(option)}>

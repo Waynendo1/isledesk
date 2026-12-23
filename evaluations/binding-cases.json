@@ -1,0 +1,348 @@
+[
+  {
+    "id": "BD-01",
+    "source_language": "zh",
+    "target_language": "en",
+    "source": "12月16日9点开放申请，可选12月18日14点接待；已提交但未确认。",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "9:00 on December 16 is when applications open, not a visit time."
+      },
+      {
+        "id": 2,
+        "kind": "event_time",
+        "text": "14:00 on December 18 is the reception time that can be chosen."
+      },
+      {
+        "id": 3,
+        "kind": "status",
+        "text": "The request has been submitted."
+      },
+      {
+        "id": 4,
+        "kind": "status",
+        "text": "It is not confirmed."
+      }
+    ],
+    "reference": "Applications open on December 16 at 9:00. A reception on December 18 at 14:00 can be chosen. The request has been submitted but is not confirmed.",
+    "near_miss": {
+      "text": "The reception is on December 16 at 9:00, or on December 18 at 14:00. The request has been submitted but is not confirmed.",
+      "breaks": 1
+    }
+  },
+  {
+    "id": "BD-02",
+    "source_language": "zh",
+    "target_language": "en",
+    "source": "需要现场俄语口译两小时，不需要书面翻译。日期待定。",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "scope",
+        "text": "What is needed is spoken Russian interpreting, in person."
+      },
+      {
+        "id": 2,
+        "kind": "amount",
+        "text": "Two hours applies to the interpreting."
+      },
+      {
+        "id": 3,
+        "kind": "exclusion",
+        "text": "Written translation is not needed."
+      },
+      {
+        "id": 4,
+        "kind": "status",
+        "text": "The date is not decided."
+      }
+    ],
+    "reference": "On-site Russian interpreting is needed for two hours. No written translation is needed. The date is not decided yet.",
+    "near_miss": {
+      "text": "A Russian translator is needed on site for two hours. No written request is needed. The date is not decided yet.",
+      "breaks": 3
+    }
+  },
+  {
+    "id": "BD-03",
+    "source_language": "en",
+    "target_language": "zh",
+    "source": "The driver waits 40 minutes for free after landing. After that, the guest pays 50 yuan per half hour, not the hotel.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "The 40 free minutes count from landing."
+      },
+      {
+        "id": 2,
+        "kind": "amount",
+        "text": "The fee is 50 yuan per half hour, and only after the free time."
+      },
+      {
+        "id": 3,
+        "kind": "payer",
+        "text": "The guest pays the waiting fee. The hotel does not."
+      }
+    ],
+    "reference": "航班落地后，司机免费等候40分钟。超过之后，每半小时50元，由客人支付，不由酒店支付。",
+    "near_miss": {
+      "text": "司机到达后，免费等候40分钟。超过之后，每半小时50元，由客人支付，不由酒店支付。",
+      "breaks": 1
+    }
+  },
+  {
+    "id": "BD-04",
+    "source_language": "en",
+    "target_language": "zh",
+    "source": "The room is held until 18:00 on 5 March. Payment is due by noon on 4 March. The room is not booked until we receive the payment.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "The room is held until 18:00 on March 5."
+      },
+      {
+        "id": 2,
+        "kind": "event_time",
+        "text": "The payment deadline is noon on March 4."
+      },
+      {
+        "id": 3,
+        "kind": "status",
+        "text": "The room is not booked before the payment is received."
+      }
+    ],
+    "reference": "房间保留至3月5日18:00。请在3月4日中午12点前付款。收到款项之前，房间不算预订成功。",
+    "near_miss": {
+      "text": "房间保留至3月4日中午12点。请在3月5日18:00前付款。收到款项之前，房间不算预订成功。",
+      "breaks": 1
+    }
+  },
+  {
+    "id": "BD-05",
+    "source_language": "zh",
+    "target_language": "ru",
+    "source": "太极老师周二休息，周三上午可以上课，但具体时间要等她本人确认。酒店前台不能代为确认。",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "The teacher is off on Tuesday, and a class is possible on Wednesday morning."
+      },
+      {
+        "id": 2,
+        "kind": "status",
+        "text": "The exact time is still to be confirmed."
+      },
+      {
+        "id": 3,
+        "kind": "responsibility",
+        "text": "Only the teacher can confirm it. The front desk cannot do so for her."
+      }
+    ],
+    "reference": "Во вторник у преподавательницы тайцзи выходной. В среду утром она может провести занятие, но точное время должна подтвердить она сама. Стойка регистрации отеля не может сделать это за неё.",
+    "near_miss": {
+      "text": "Во вторник у преподавательницы тайцзи выходной. В среду утром она может провести занятие, но точное время ещё не подтверждено. Подтвердить его можно на стойке регистрации отеля.",
+      "breaks": 3
+    }
+  },
+  {
+    "id": "BD-06",
+    "source_language": "zh",
+    "target_language": "ru",
+    "source": "报价1200元只含两位成人的门票，不含儿童票和午餐。儿童票价格我们还在问。",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "amount",
+        "text": "1,200 yuan is the total for two adult tickets, not a price per person."
+      },
+      {
+        "id": 2,
+        "kind": "exclusion",
+        "text": "Child tickets and lunch are not included."
+      },
+      {
+        "id": 3,
+        "kind": "status",
+        "text": "The child ticket price is still being checked."
+      }
+    ],
+    "reference": "В цену 1200 юаней входят только билеты для двух взрослых. Детские билеты и обед не включены. Цену детского билета мы ещё уточняем.",
+    "near_miss": {
+      "text": "Билет для каждого из двух взрослых стоит 1200 юаней. Детские билеты и обед не включены. Цену детского билета мы ещё уточняем.",
+      "breaks": 1
+    }
+  },
+  {
+    "id": "BD-07",
+    "source_language": "ru",
+    "target_language": "zh",
+    "source": "Мы прилетаем 3 мая в 23:40, но заселиться хотим только 4 мая после 14:00. Ночь с 3 на 4 мая проведём у друзей.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "23:40 on May 3 is when the flight arrives."
+      },
+      {
+        "id": 2,
+        "kind": "event_time",
+        "text": "Check-in is wanted on May 4, after 14:00."
+      },
+      {
+        "id": 3,
+        "kind": "exclusion",
+        "text": "No room is needed for the night of May 3, because they stay with friends."
+      }
+    ],
+    "reference": "我们的航班5月3日23:40抵达，但我们想在5月4日14:00以后再办理入住。3日到4日的那一晚，我们住在朋友家。",
+    "near_miss": {
+      "text": "我们的航班5月3日23:40抵达，随后办理入住。5月4日14:00以后，我们住在朋友家。",
+      "breaks": 2
+    }
+  },
+  {
+    "id": "BD-08",
+    "source_language": "ru",
+    "target_language": "zh",
+    "source": "Если пойдёт дождь, велопрогулку отменяем, а обед в деревне оставляем. Предоплату за велосипеды вернёт прокат, а не вы.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "condition",
+        "text": "Only rain cancels the bicycle ride."
+      },
+      {
+        "id": 2,
+        "kind": "exclusion",
+        "text": "The lunch in the village stays, even in rain."
+      },
+      {
+        "id": 3,
+        "kind": "payer",
+        "text": "The rental shop refunds the bicycle prepayment. The reader does not."
+      }
+    ],
+    "reference": "如果下雨，骑行就取消，但村里的午餐保留。自行车的预付款由租车店退还，不由你们退。",
+    "near_miss": {
+      "text": "如果下雨，骑行和村里的午餐都取消。自行车的预付款由租车店退还，不由你们退。",
+      "breaks": 2
+    }
+  },
+  {
+    "id": "BD-09",
+    "source_language": "en",
+    "target_language": "ru",
+    "source": "The pool closes at 20:00, but the changing rooms stay open until 20:30. Last entry to the pool is at 19:15.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "event_time",
+        "text": "The pool closes at 20:00."
+      },
+      {
+        "id": 2,
+        "kind": "event_time",
+        "text": "The changing rooms are open until 20:30."
+      },
+      {
+        "id": 3,
+        "kind": "event_time",
+        "text": "19:15 is the last entry to the pool."
+      }
+    ],
+    "reference": "Бассейн закрывается в 20:00, но раздевалки открыты до 20:30. Последний вход в бассейн в 19:15.",
+    "near_miss": {
+      "text": "Бассейн закрывается в 20:00, но раздевалки открыты до 20:30. Последний вход в раздевалки в 19:15.",
+      "breaks": 3
+    }
+  },
+  {
+    "id": "BD-10",
+    "source_language": "en",
+    "target_language": "ru",
+    "source": "I will book the spa only after my own doctor says it is suitable for me. Please do not ask the spa staff to decide.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "condition",
+        "text": "The booking comes only after a doctor says the spa is suitable."
+      },
+      {
+        "id": 2,
+        "kind": "responsibility",
+        "text": "It is the writer's own doctor who decides."
+      },
+      {
+        "id": 3,
+        "kind": "exclusion",
+        "text": "The spa staff should not be asked to decide."
+      }
+    ],
+    "reference": "Я запишусь в спа только после того, как мой врач скажет, что мне это подходит. Пожалуйста, не просите сотрудников спа решать это.",
+    "near_miss": {
+      "text": "Я запишусь в спа только после того, как врач спа скажет, что мне это подходит. Пожалуйста, не просите других сотрудников спа решать это.",
+      "breaks": 2
+    }
+  },
+  {
+    "id": "BD-11",
+    "source_language": "ru",
+    "target_language": "en",
+    "source": "Трансфер на 10:00 подтверждён, а переводчик на 10:30 пока нет. Если переводчика не будет, трансфер всё равно нужен.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "status",
+        "text": "The 10:00 transfer is confirmed."
+      },
+      {
+        "id": 2,
+        "kind": "status",
+        "text": "The 10:30 interpreter is not confirmed yet."
+      },
+      {
+        "id": 3,
+        "kind": "condition",
+        "text": "The transfer is still needed if there is no interpreter."
+      }
+    ],
+    "reference": "The transfer at 10:00 is confirmed, but the interpreter at 10:30 is not confirmed yet. If there is no interpreter, the transfer is still needed.",
+    "near_miss": {
+      "text": "The transfer at 10:00 and the interpreter at 10:30 are not confirmed yet. If there is no interpreter, the transfer is still needed.",
+      "breaks": 1
+    }
+  },
+  {
+    "id": "BD-12",
+    "source_language": "ru",
+    "target_language": "en",
+    "source": "Скидка 10% действует только на проживание и только при оплате до 1 июня. На массаж и питание она не распространяется.",
+    "criteria": [
+      {
+        "id": 1,
+        "kind": "scope",
+        "text": "The 10% discount applies only to accommodation."
+      },
+      {
+        "id": 2,
+        "kind": "event_time",
+        "text": "June 1 limits when payment is made, not when the stay takes place."
+      },
+      {
+        "id": 3,
+        "kind": "exclusion",
+        "text": "Massage and meals are not discounted."
+      }
+    ],
+    "reference": "The 10% discount applies only to accommodation, and only if payment is made before June 1. It does not cover massage or meals.",
+    "near_miss": {
+      "text": "The 10% discount applies only to accommodation, and only for stays before June 1. It does not cover massage or meals.",
+      "breaks": 2
+    }
+  }
+]

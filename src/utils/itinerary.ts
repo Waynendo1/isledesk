@@ -6,11 +6,12 @@ import type {
   PendingItem,
   Preference,
   Slot,
+  SlotKey,
   TripRequest,
 } from '../types';
-import { PREFERENCES } from '../types';
+import { DAY_PARTS, PREFERENCES } from '../types';
 
-interface Activity {
+export interface Activity {
   id: string;
   preference: Preference;
   parts: DayPart[];
@@ -21,7 +22,7 @@ interface Activity {
   regional?: boolean;
 }
 
-const ACTIVITIES: Activity[] = [
+export const ACTIVITIES: readonly Activity[] = [
   { id: 'taichi', preference: 'wellness', parts: ['morning'], guided: true },
   { id: 'swim', preference: 'wellness', parts: ['morning', 'afternoon'] },
   { id: 'spa', preference: 'wellness', parts: ['afternoon'], guided: true, booking: true },
@@ -45,8 +46,42 @@ const ACTIVITIES: Activity[] = [
   { id: 'seafood', preference: 'food', parts: ['evening'], booking: true },
 ];
 
+/** Empty slots a traveler can also choose. */
+export const OPEN_SLOTS = ['rest', 'free'] as const;
+const isOpen = (id: string) => (OPEN_SLOTS as readonly string[]).includes(id);
+
+/** "placeNature.sanya" is stored in swaps as "placeNature", so it follows the destination. */
+export const baseId = (activity: string) => activity.split('.')[0];
+export const slotKey = (day: number, part: DayPart): SlotKey => `${day}-${part}`;
+
+/** Arrival, check-in, packing and departure hold the trip together and stay put. */
+export function isFixedSlot(day: number, part: DayPart, days: number): boolean {
+  return (day === 1 && part !== 'evening') || (day === days && part !== 'morning');
+}
+
+/** Whether any of the traveler's own changes shows in a trip of this length. */
+export const hasSwaps = ({ swaps, days }: TripRequest): boolean =>
+  Object.keys(swaps).some((key) => {
+    const [day, part] = key.split('-') as [string, DayPart];
+    return Number(day) <= days && !isFixedSlot(Number(day), part, days);
+  });
+
+/** Whether an activity can go into a part of the day. */
+export function fits(id: string, part: DayPart): boolean {
+  return isOpen(id) || ACTIVITIES.some((a) => a.id === id && a.parts.includes(part));
+}
+
+/** Choices for one slot: whatever fits that part of the day and is not used elsewhere. */
+export function swapOptions(itinerary: Itinerary, day: number, part: DayPart): Activity[] {
+  const elsewhere = new Set(
+    itinerary.days.flatMap((d) => DAY_PARTS.filter((p) => d.day !== day || p !== part).map((p) => baseId(d.slots[p].activity))),
+  );
+  return ACTIVITIES.filter((a) => a.parts.includes(part) && !elsewhere.has(a.id));
+}
+
 /**
- * Builds a plan from fixed rules. The same request always gives the same plan.
+ * Builds a plan from fixed rules, then puts in the traveler's own swaps. A swap
+ * changes only its own slot. The same request always gives the same plan.
  *
  * - Day 1 starts with arrival and check-in; the last day ends with departure.
  * - Preferences take turns, and no activity is used twice.
@@ -61,6 +96,14 @@ export function generateItinerary(request: TripRequest): Itinerary {
   let turn = 0;
 
   const fixed = (activity: string, needs: Need[] = []): Slot => ({ activity, needs });
+  const slotFor = (id: string): Slot => {
+    const activity = ACTIVITIES.find((a) => a.id === id);
+    if (!activity) return fixed(id);
+    const needs: Need[] = [];
+    if (activity.booking) needs.push('booking');
+    if (activity.guided && request.interpretation) needs.push('interpreter');
+    return fixed(activity.regional ? `${id}.${request.region}` : id, needs);
+  };
 
   const pick = (part: DayPart): Slot => {
     for (let i = 0; i < preferences.length; i++) {
@@ -73,10 +116,7 @@ export function generateItinerary(request: TripRequest): Itinerary {
       if (!activity) continue;
       used.add(activity.id);
       turn += i + 1;
-      const needs: Need[] = [];
-      if (activity.booking) needs.push('booking');
-      if (activity.guided && request.interpretation) needs.push('interpreter');
-      return fixed(activity.regional ? `${activity.id}.${request.region}` : activity.id, needs);
+      return slotFor(activity.id);
     }
     return fixed('free');
   };
@@ -100,7 +140,38 @@ export function generateItinerary(request: TripRequest): Itinerary {
     return { day: index + 1, slots: { morning, afternoon, evening } };
   });
 
+  applySwaps(days, request, slotFor);
   return { days, pending: pendingItems(request, days), generatedBy: 'local-rules' };
+}
+
+/**
+ * Swaps that no longer make sense (the trip got shorter, or the slot is fixed) are
+ * skipped. If a changed request makes the rules pick the same activity elsewhere,
+ * the two slots trade places, or the other one becomes rest.
+ */
+function applySwaps(days: ItineraryDay[], request: TripRequest, slotFor: (id: string) => Slot) {
+  const placed = new Set<string>();
+  const swapped = new Set<SlotKey>();
+  for (const { day, slots } of days) {
+    for (const part of DAY_PARTS) {
+      const key = slotKey(day, part);
+      const id = request.swaps[key];
+      if (!id || isFixedSlot(day, part, days.length) || !fits(id, part) || placed.has(id)) continue;
+      const before = baseId(slots[part].activity);
+      slots[part] = slotFor(id);
+      swapped.add(key);
+      if (isOpen(id)) continue;
+      placed.add(id);
+      for (const other of days) {
+        for (const p of DAY_PARTS) {
+          const otherKey = slotKey(other.day, p);
+          if (otherKey === key || baseId(other.slots[p].activity) !== id) continue;
+          const trade = !placed.has(before) && !swapped.has(otherKey) && fits(before, p);
+          other.slots[p] = slotFor(trade ? before : 'rest');
+        }
+      }
+    }
+  }
 }
 
 function pendingItems(request: TripRequest, days: ItineraryDay[]): PendingItem[] {

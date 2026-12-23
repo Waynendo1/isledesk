@@ -12,7 +12,7 @@ export function Explore({ t, lang }: { t: Messages; lang: Lang }) {
   const shown = services.filter((s) => filter === 'all' || s.category === filter);
 
   return (
-    <section className="section" id="explore">
+    <section className="section section-white" id="explore">
       <div className="wrap">
         <div className="section-head">
           <h2>{t.explore.title}</h2>

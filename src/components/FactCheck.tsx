@@ -29,7 +29,7 @@ export function FactCheck({ t, lang }: { t: Messages; lang: Lang }) {
   const factLabel = (fact: string) => t.check.facts[fact as keyof typeof t.check.facts];
 
   return (
-    <section className="section section-white" id="check">
+    <section className="section" id="check">
       <div className="wrap">
         <div className="section-head">
           <h2>{t.check.title}</h2>

@@ -21,11 +21,13 @@ Recognising emergencies is not a planned use of the model. Any future text box n
 4. If a call fails, times out or returns invalid data, the page falls back to local rules and says so.
 5. Model output is labelled. A person still confirms every price and booking.
 
+Trip links do not need a model, because they contain no sentences. Grok would add what the fixed answers cannot express: a message in the coordinator's or traveler's own words. Such a message would appear next to the fixed answers and could not change them.
+
 ## Order of work
 
-1. Run the 30 evaluation cases from a local script and publish raw outputs with the model name and date.
-2. Read every output by hand, and record additions that the source does not support as a separate answer.
-3. Add harder cases where the model fails.
+1. Done: the 30 evaluation cases, run by hand in the web chat in Fast mode. [Results](../evaluations/runs/2026-12-18-grok-fast.md).
+2. Next: the 12 harder cases, where a time, price or status can end up attached to the wrong thing.
+3. Read every output by hand, and record additions that the source does not support as a separate answer.
 4. Connect message reading behind a switch that is off by default.
 
 Real patient or health records will not be sent to a model.

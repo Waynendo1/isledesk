@@ -14,6 +14,17 @@ export type Preference = (typeof PREFERENCES)[number];
 export const PACES = ['relaxed', 'standard'] as const;
 export type Pace = (typeof PACES)[number];
 
+export const DAY_PARTS = ['morning', 'afternoon', 'evening'] as const;
+export type DayPart = (typeof DAY_PARTS)[number];
+
+/** A place in the plan, e.g. "2-morning". */
+export type SlotKey = `${number}-${DayPart}`;
+/** Activities the traveler picked instead of the rule's choice, without a region. */
+export type Swaps = Partial<Record<SlotKey, string>>;
+
+export const MAX_ADULTS = 9;
+export const MAX_CHILDREN = 6;
+
 export interface TripRequest {
   days: Days;
   serviceLanguage: Lang;
@@ -22,10 +33,12 @@ export interface TripRequest {
   pace: Pace;
   interpretation: boolean;
   transfer: boolean;
+  /** First day as YYYY-MM-DD, or null while undecided. */
+  startDate: string | null;
+  adults: number;
+  children: number;
+  swaps: Swaps;
 }
-
-export const DAY_PARTS = ['morning', 'afternoon', 'evening'] as const;
-export type DayPart = (typeof DAY_PARTS)[number];
 
 export type Need = 'transfer' | 'interpreter' | 'booking';
 
@@ -53,6 +66,30 @@ export interface Itinerary {
   days: ItineraryDay[];
   pending: PendingItem[];
   generatedBy: 'local-rules';
+}
+
+/** What a coordinator can answer with a status. Prices get a quote instead, and only a
+ * qualified professional can say whether a treatment suits someone. */
+export type AnswerableItem = Exclude<PendingItem, 'prices' | 'suitability'>;
+
+export const ANSWER_STATUSES = ['available', 'unavailable', 'checking'] as const;
+/** "available" means it can be arranged. Nothing is ever marked as booked. */
+export type AnswerStatus = (typeof ANSWER_STATUSES)[number];
+
+export interface Quote {
+  /** Whole yuan for the whole group and trip. */
+  amount: number;
+  kind: 'estimate' | 'final';
+  includesTransfer: boolean;
+}
+
+export interface TripAnswers {
+  items: Partial<Record<AnswerableItem, AnswerStatus>>;
+  /** Pickup on the arrival day, HH:MM. */
+  pickupTime: string | null;
+  quote: Quote | null;
+  /** Day the answers were given, YYYY-MM-DD. */
+  answeredOn: string;
 }
 
 export const CATEGORIES = [

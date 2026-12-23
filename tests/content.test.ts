@@ -94,6 +94,10 @@ describe('buildHandoff', () => {
     pace: 'relaxed',
     interpretation: true,
     transfer: true,
+    startDate: '2027-01-15',
+    adults: 2,
+    children: 1,
+    swaps: { '3-afternoon': 'cooking' },
   };
 
   it.each(LANGS)('%s brief carries every choice and says nothing was sent', (lang) => {
@@ -110,9 +114,20 @@ describe('buildHandoff', () => {
       t.planner.interpretation,
       t.pending.items.prices,
       t.handoff.notSent,
+      { zh: '2027年1月15日至1月19日', en: 'January 15 – 19, 2027', ru: '15–19 января 2027' }[lang],
+      { zh: '2 位成人，1 名儿童', en: '2 adults, 1 child', ru: '2 взрослых, 1 ребёнок' }[lang],
+      t.activities.arrival,
+      t.activities.cooking,
+      t.activities.departure,
     ]) {
-      expect(text).toContain(expected);
+      // Intl uses thin and non-breaking spaces around the dash in some versions.
+      expect(text.replace(/[\u2009\u00a0\u202f]/g, ' ')).toContain(expected);
     }
+  });
+
+  it('lists every day of the plan', () => {
+    const text = buildHandoff(request, generateItinerary(request), 'en');
+    for (let day = 1; day <= 5; day++) expect(text).toContain(`Day ${day} (`);
   });
 
   it('uses the required English demo notice', () => {

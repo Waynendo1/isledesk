@@ -7,9 +7,10 @@ interface HeroProps {
   t: Messages;
   region: Region;
   onRegion: (region: Region) => void;
+  sampleHref: string;
 }
 
-export function Hero({ t, region, onRegion }: HeroProps) {
+export function Hero({ t, region, onRegion, sampleHref }: HeroProps) {
   return (
     <section className="hero">
       <div className="wrap hero-grid">
@@ -18,7 +19,7 @@ export function Hero({ t, region, onRegion }: HeroProps) {
           <p className="hero-lead">{t.hero.lead}</p>
           <div className="actions">
             <a className="button button-gold" href="#plan">{t.hero.start}</a>
-            <a className="button button-line" href="#explore">{t.hero.explore}</a>
+            <a className="button button-line" href={sampleHref}>{t.hero.example}</a>
           </div>
           <p className="hero-note">{t.hero.note} <a href="#check">{t.hero.checkLink}</a></p>
         </div>

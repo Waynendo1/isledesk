@@ -66,9 +66,31 @@ This set targets a known weakness, so it cannot be compared with the first one. 
 4. Read every output by hand, including those with no flag.
 5. Publish the human result, the number of outputs with unsupported additions and the number of checker mistakes.
 
+## Second set: what does each fact belong to?
+
+The first set was too easy. `binding-cases.json` holds 12 invented messages, two for each language direction, where every number can survive and the meaning can still be wrong. "Applications open on December 16 at 9:00" must not become a visit at 9:00. A fee the guest pays must not move to the hotel.
+
+**No model has been run on this set.** The criteria, a reference text and a near miss for each message were written first.
+
+| Kind | What must stay the same |
+| --- | --- |
+| `event_time` | What a time refers to |
+| `amount`, `scope` | What a price, quantity or offer covers |
+| `payer`, `responsibility` | Who pays, and who decides |
+| `exclusion` | What is not included or not wanted |
+| `status`, `condition` | What is confirmed, and what depends on something else |
+
+There is no pattern checker here, because patterns cannot see what a number belongs to. A person judges each criterion as kept or broken, and says separately whether anything was added.
+
+1. `node scripts/evaluate-bindings.mjs prompts fast.json` writes the prompts. Use a new chat for each and paste the raw output.
+2. `node scripts/evaluate-bindings.mjs blind sheet.json fast.json expert.json` mixes one or more runs in random order and leaves out which run an output came from.
+3. Fill in the sheet, then run `score sheet.json`. It gives no result until every output has been judged.
+
+The files store a checksum of the cases, so criteria cannot change unnoticed after a model has answered.
+
 ## Limits
 
-- Thirty cases can reveal kinds of failure. They are too few to rank models.
+- Thirty cases, or twelve, can reveal kinds of failure. They are too few to rank models.
 - Patterns can question a correct but unusual wording, or miss an error nobody described.
 - The same person prepared the messages and the checks with AI assistance, so blind spots may be shared. The Russian cases need an independent reader.
 - Fluency, tone and cultural fit are not measured.

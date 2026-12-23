@@ -50,7 +50,7 @@ export function Ask({ t, lang }: { t: Messages; lang: Lang }) {
   const intent = question && result?.question === question ? result.intent : undefined;
 
   return (
-    <section className="section section-white" id="ask">
+    <section className="section" id="ask">
       <div className="wrap ask">
         <div className="section-head">
           <h2>{t.ask.title}</h2>
